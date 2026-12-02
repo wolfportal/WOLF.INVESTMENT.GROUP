@@ -5,7 +5,8 @@ those services. Images that cannot be downloaded (or come back as an
 "unavailable" placeholder) keep their old link and are listed in the report."""
 import glob, hashlib, io, json, os, re, sys, time, urllib.request
 from collections import defaultdict
-from PIL import Image
+from PIL import Image, ImageFile
+ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'img', 'ext')
@@ -98,7 +99,11 @@ def main():
     mapping = {}
     for u, d in got.items():
         stem, _ = local_name(u)
-        path = save(d, os.path.join(OUT, stem))
+        try:
+            path = save(d, os.path.join(OUT, stem))
+        except Exception as e:
+            failed[u] = 'save error: %s' % e
+            continue
         mapping[u] = os.path.relpath(path, ROOT).replace(os.sep, '/')
     changed = []
     for f, t in texts.items():
@@ -116,4 +121,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
-# run 4
+# run 5
