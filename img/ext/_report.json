@@ -1,25 +1,9 @@
 {
- "total": 18,
- "saved": 2,
- "failed": {
-  "https://i.ibb.co/2mvd3S7/2025-11-12-13-26-21-IMG-2872.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/C5F18nLT/2025-11-08-14-09-36-IMG-2245.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/Csw7qck9/153.png": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/LhqFcsvT/143.png": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/Q3Zws4Gf/2025-11-12-13-26-31-IMG-2876-1.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/RG5t77SS/Screenshot-20261010-132849-Instagram-1.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/TB0qbykW/20260210-145724998-i-OS.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/XrtjRRVr/2025-11-08-11-58-08-IMG-2162.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/bjPmhDWS/Screenshot-20261010-132849-Instagram.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/cSHp1Rks/1.png": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/fzkmXvQK/2025-11-08-11-50-43-IMG-2149-Copy.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/gZH2nYBg/2025-11-08-14-07-44-IMG-2237.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/gbsSqmZV/111.png": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/n8B6zWmb/2025-11-12-13-26-16-IMG-2870.jpg": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/tPbRTVF1/JERICHO-GATE-1.png": "HTTP Error 503: Service Temporarily Unavailable",
-  "https://i.ibb.co/v6gGyMhJ/2025-11-13-10-58-58-IMG-2949-Copy.jpg": "HTTP Error 503: Service Temporarily Unavailable"
- },
+ "total": 16,
+ "saved": 16,
+ "failed": {},
  "files_changed": [
-  "georgia.html"
+  "georgia.html",
+  "index.html"
  ]
 }
