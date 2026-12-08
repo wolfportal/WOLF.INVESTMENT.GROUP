@@ -715,16 +715,7 @@
   }
   var ITEMS = [], picked = [];
   try { picked = JSON.parse(localStorage.getItem('wolfJgPicked') || '[]'); } catch (e) {}
-  /* staff tools: only on a device signed in to the company's Firebase account (entry: gallery.html?staff) */
-  var staff = function () { return !!localStorage.getItem(SYNC_KEY); };
-  function staffGate() {
-    if (!/[?&#]staff\b/.test(location.search + location.hash) || staff()) return;
-    var m = modal('jgStaff', '<div class="wp-hd"><div><h3>دخول الفريق</h3><small>أدوات إرسال العروض وسجل الزبائن — تظهر على هذا الجهاز فقط بعد تسجيل الدخول</small></div><button class="wp-x" data-close>×</button></div>' +
-      '<div class="wp-bd"><div class="wp-sync" id="wpSync"></div></div>');
-    renderSync();
-    var f = m.querySelector('form'); if (f) f.hidden = false;
-    var iv = setInterval(function () { if (sync.state === 'on') { clearInterval(iv); m.classList.remove('on'); history.replaceState(null, '', location.pathname); renderTray(); } }, 500);
-  }
+  var staff = function () { return false; };   /* company tools live in the password-protected «خانة الشركة» page */
   function refresh() { ITEMS = buildItems(); }
   function byKey(k) { return ITEMS.find(function (p) { return p.key === k; }); }
   function save() { try { localStorage.setItem('wolfJgPicked', JSON.stringify(picked)); } catch (e) {} }
@@ -890,8 +881,7 @@
     try { var D = siteData(); tag('readyGrid', 'r:', D.ready); tag('shellGrid', 's:', D.shell); tag('landsGrid', 'l:', D.lands); } catch (e) {}
     mallPopup(); renderTray();
     var t = document.createElement('div'); t.id = 'wpToast'; t.className = 'wp-toast'; document.body.appendChild(t);
-    if (staff()) { setInterval(refreshBadge, 60000); syncStart().catch(syncErr); }
-    staffGate();
+
   }
   window.jgOffer = { pick: function (k) { picked = k.slice(); save(); paint(); renderTray(); }, items: function () { refresh(); return ITEMS; }, build: function (rec) { return buildPdf(rec); } };
   if (document.readyState === 'complete') mount(); else window.addEventListener('load', mount);

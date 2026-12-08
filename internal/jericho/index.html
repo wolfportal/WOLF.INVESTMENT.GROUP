@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>WOLF — خانة الشركة · بوابة أريحا</title>
+<style>
+  :root{--g:#D4BE9E;--l:#F4EDE2;--m:#9a9184}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#050505;color:var(--l);font-family:Tajawal,'Segoe UI',Tahoma,sans-serif}
+  .wrap{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 50% at 50% 0%,rgba(212,190,158,.12),transparent 70%)}
+  .card{width:100%;max-width:380px;border:1px solid rgba(212,190,158,.22);border-radius:22px;padding:30px 26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));text-align:center}
+  .logo{font-weight:800;letter-spacing:.18em;font-size:.82rem;color:var(--g)}
+  h1{font-size:1.3rem;margin:14px 0 4px}
+  p{margin:0 0 20px;color:var(--m);font-size:.88rem;line-height:1.7}
+  input[type=password]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(212,190,158,.3);background:rgba(0,0,0,.45);color:var(--l);font:inherit;font-size:1rem;text-align:center;outline:none}
+  input[type=password]:focus{border-color:var(--g)}
+  label.rm{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 4px;font-size:.82rem;color:var(--m);cursor:pointer}
+  button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--g);color:#111;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  button[disabled]{opacity:.6;cursor:wait}
+  .msg{min-height:22px;margin-top:12px;font-size:.85rem;color:var(--m)}
+  .msg.err{color:#e79a8e}
+  .back{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--g);text-decoration:none;border:1px solid rgba(212,190,158,.3);border-radius:999px;padding:7px 16px}
+  .back:hover{background:rgba(212,190,158,.1)}
+  .bar{height:4px;border-radius:4px;background:rgba(212,190,158,.15);overflow:hidden;margin-top:10px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+</style>
+</head>
+<body>
+<div class="wrap"><form class="card" id="f" autocomplete="off">
+  <div class="logo">WOLF INVESTMENT GROUP</div>
+  <h1>خانة الشركة — بوابة أريحا</h1>
+  <p>هذه الصفحة محمية. أدخل كلمة المرور لفتح الملف.</p>
+  <input type="password" id="pw" placeholder="كلمة المرور" autofocus required>
+  <label class="rm"><input type="checkbox" id="rm"> تذكّرني على هذا الجهاز</label>
+  <button id="go">دخول</button>
+  <div class="bar" id="bar"><i id="bi"></i></div>
+  <div class="msg" id="msg"></div>
+  <a class="back" href="../../gallery.html">→ رجوع لمعرض بوابة أريحا</a>
+</form></div>
+<script>
+(function(){
+  var ITER=600000, KEYLS='wolfGateKey_v1', f=document.getElementById('f'), pw=document.getElementById('pw'), go=document.getElementById('go'), msg=document.getElementById('msg'), bar=document.getElementById('bar'), bi=document.getElementById('bi'), rm=document.getElementById('rm');
+  var te=new TextEncoder();
+  function say(t,err){msg.textContent=t;msg.className='msg'+(err?' err':'')}
+  async function fetchBin(){
+    var r=await fetch('data.bin?v='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('net');
+    var total=+r.headers.get('content-length')||0, rd=r.body.getReader(), parts=[], got=0; bar.style.display='block';
+    for(;;){var x=await rd.read(); if(x.done) break; parts.push(x.value); got+=x.value.length; if(total) bi.style.width=Math.round(got/total*100)+'%';}
+    var buf=new Uint8Array(got), o=0; parts.forEach(function(p){buf.set(p,o);o+=p.length}); return buf;
+  }
+  async function keyFromPw(p,salt){
+    var base=await crypto.subtle.importKey('raw',te.encode(p),'PBKDF2',false,['deriveBits']);
+    var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:ITER},base,256);
+    return new Uint8Array(bits);
+  }
+  async function openWith(getRaw){
+    go.disabled=true; say('جاري تحميل الملف…');
+    var buf=await fetchBin();
+    if(String.fromCharCode.apply(null,buf.slice(0,5))!=='WOLF1') throw new Error('fmt');
+    var salt=buf.slice(5,21), iv=buf.slice(21,33), ct=buf.slice(33);
+    say('جاري فك التشفير…');
+    var raw=await getRaw(salt), key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    var plain;
+    try{ plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,additionalData:te.encode('WOLF1')},key,ct); }
+    catch(e){ var er=new Error('pw'); er.raw=raw; throw er; }
+    var html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return {html:html,raw:raw,salt:salt};
+  }
+  function show(html){ document.open(); document.write(html); document.close();
+    var addBack=function(){ if(document.getElementById('wolfBackGallery')) return; var b=document.createElement('a'); b.id='wolfBackGallery'; b.href='../../gallery.html'; b.textContent='→ رجوع للمعرض';
+      b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483000;background:rgba(10,10,10,.85);color:#D4BE9E;border:1px solid rgba(212,190,158,.45);border-radius:999px;padding:9px 16px;font:700 13px Tajawal,Tahoma,sans-serif;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.4)';
+      document.body.appendChild(b); };
+    if(document.body) addBack(); document.addEventListener('DOMContentLoaded',addBack); setTimeout(addBack,1500); }
+  function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+  function unb64(t){var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); var p=pw.value; if(!p) return;
+    openWith(function(salt){ say('جاري التحقق من كلمة المرور…'); return keyFromPw(p,salt); }).then(function(r){
+      try{ if(rm.checked) localStorage.setItem(KEYLS,JSON.stringify({s:b64(r.salt),k:b64(r.raw)})); else localStorage.removeItem(KEYLS);}catch(e){}
+      show(r.html);
+    }).catch(function(e){ go.disabled=false; bar.style.display='none'; bi.style.width=0;
+      say(e.message==='pw'?'كلمة المرور غير صحيحة.':e.message==='net'?'تعذّر تحميل الملف، تأكد من الاتصال بالإنترنت.':'حدث خطأ أثناء فتح الملف.',true); });
+  });
+  try{ var sv=JSON.parse(localStorage.getItem(KEYLS)||'null'); if(sv){ rm.checked=true;
+    openWith(function(salt){ if(b64(salt)!==sv.s) throw new Error('stale'); return unb64(sv.k); }).then(function(r){show(r.html)}).catch(function(){ localStorage.removeItem(KEYLS); go.disabled=false; bar.style.display='none'; say('أدخل كلمة المرور.'); });
+  } }catch(e){}
+})();
+</script>
+</body>
+</html>
