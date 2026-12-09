@@ -2003,9 +2003,9 @@ document.querySelector('.video-panoramic video').addEventListener('loadedmetadat
         const videoUrl = p.video || p.vid;
         const hasVideo = !!videoUrl;
         let media = images.map((x, i) => `<div class="slide"><img src="${x}" alt="${p.id} ${i + 1}" loading="lazy" onclick="openMasterLightbox(this.src)"></div>`).join('');
-        if (hasVideo) media += `<div class="slide"><video src="${videoUrl}" controls playsinline preload="metadata"${images[0] ? ` poster="${images[0]}"` : ''}></video></div>`;
+        if (hasVideo) media += `<div class="slide"><video src="${videoUrl}" controls playsinline preload="metadata"${images[0] ? ` poster="img/poster/${images[0].split('/').pop()}"` : ''}></video></div>`;
         const extraVids = p.vids || [];
-        extraVids.forEach(v => { media += `<div class="slide"><video src="${v}" controls playsinline preload="metadata"${images[0] ? ` poster="${images[0]}"` : ''}></video></div>`; });
+        extraVids.forEach(v => { media += `<div class="slide"><video src="${v}" controls playsinline preload="metadata"${images[0] ? ` poster="img/poster/${images[0].split('/').pop()}"` : ''}></video></div>`; });
         const slideCount = images.length + (hasVideo ? 1 : 0) + extraVids.length;
         const hasSlides = slideCount > 1;
         const discountLine = priceMap[p.id] && !isSold ? priceBlock(p.id, p.discount, isSold) : (p.discount ? `<div class="discount-line"><i class="ph-bold ph-tag"></i><span>أقل من قيمة السوق بـ ${p.discount} ₪</span></div>` : '');
@@ -2072,7 +2072,7 @@ document.querySelector('.video-panoramic video').addEventListener('loadedmetadat
         const hasVideo = !!p.video;
         const images = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
         let media = images.map((x, i) => `<div class="slide"><img src="${x}" alt="${p.id} ${i + 1}" loading="lazy" onclick="openMasterLightbox(this.src)"></div>`).join('');
-        if (hasVideo) media += `<div class="slide"><video src="${p.video}" controls playsinline preload="metadata"${images[0] ? ` poster="${images[0]}"` : ''}></video></div>`;
+        if (hasVideo) media += `<div class="slide"><video src="${p.video}" controls playsinline preload="metadata"${images[0] ? ` poster="img/poster/${images[0].split('/').pop()}"` : ''}></video></div>`;
         const slideCount = images.length + (hasVideo ? 1 : 0);
         const hasSlides = slideCount > 1;
         const paymentBlock = isSold

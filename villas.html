@@ -477,13 +477,13 @@ function card(p,i,isFeatured){
 const t=T[lang],type=t[p.type==='resort'?'resortType':p.type],name=t[p.name],desc=p.desc[lang]||p.desc.ar;
 let media;
 if(isFeatured&&p.vid){
-  media=`<div class="slide"><video src="${p.vid}" controls playsinline preload="metadata"${p.images[0]?` poster="${p.images[0]}"`:''}></video></div>`;
+  media=`<div class="slide"><video src="${p.vid}" controls playsinline preload="metadata"${p.images[0]?` poster="img/poster/${p.images[0].split('/').pop()}"`:''}></video></div>`;
   media+=p.images.map((x,j)=>`<div class="slide"><img src="${x}" alt="${name} ${p.id} - ${j+1}" loading="lazy"></div>`).join('');
 }else{
   media=p.images.map((x,j)=>`<div class="slide"><img src="${x}" alt="${name} ${p.id} - ${j+1}" loading="lazy"></div>`).join('');
-  media+=p.vid?`<div class="slide"><video src="${p.vid}" controls playsinline preload="metadata"${p.images[0]?` poster="${p.images[0]}"`:''}></video></div>`:'';
+  media+=p.vid?`<div class="slide"><video src="${p.vid}" controls playsinline preload="metadata"${p.images[0]?` poster="img/poster/${p.images[0].split('/').pop()}"`:''}></video></div>`:'';
 }
-(p.vids||[]).forEach(v=>{media+=`<div class="slide"><video src="${v}" controls playsinline preload="metadata"${p.images[0]?` poster="${p.images[0]}"`:''}></video></div>`;});
+(p.vids||[]).forEach(v=>{media+=`<div class="slide"><video src="${v}" controls playsinline preload="metadata"${p.images[0]?` poster="img/poster/${p.images[0].split('/').pop()}"`:''}></video></div>`;});
 const specs=[['land',t.land,p.land,'land'],['build',t.build,p.build,'build']];
 if(p.floors)specs.push(['floors',t.floors,p.floors,'floors']);
 if(p.rooms)specs.push(['rooms',t.rooms,p.rooms+(p.id==='D-161'?' (2 '+(lang==='ar'?'لكل شاليه':lang==='en'?'per chalet':lang==='he'?'לכל בקתה':'თითოეულ შალეზე')+')':''),'bedRoom']);
