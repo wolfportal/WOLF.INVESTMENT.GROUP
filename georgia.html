@@ -237,6 +237,8 @@
     .wm-agent{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
     body.agent-mode .wm-agent{display:grid}
     .wm-agent .agent-error{grid-column:1/-1}
+    .wm-agent .wm-notes{grid-column:1/-1}
+    .wm-agent textarea.wm-input{resize:vertical;min-height:62px;line-height:1.7;font-family:inherit}
     @media(max-width:720px){.wm-agent{grid-template-columns:1fr}}
     .wm-console-grid{display:grid;gap:24px;align-items:center}
     @media(min-width:1100px){.wm-console-grid{grid-template-columns:1.25fr 1fr 1fr 230px;gap:0}
@@ -1502,6 +1504,10 @@
             <label for="agentClientArea" class="wm-label">منطقة الزبون</label>
             <input type="text" id="agentClientArea" class="wm-input" placeholder="المدينة / المنطقة" oninput="updateMatchMessage()" autocomplete="off">
           </div>
+          <div class="wm-field wm-notes">
+            <label for="agentClientNotes" class="wm-label">ملاحظات عن الزبون</label>
+            <textarea id="agentClientNotes" class="wm-input" rows="2" maxlength="600" placeholder="أي ملاحظات عن الزبون أو طلبه (اختياري)" oninput="updateMatchMessage()"></textarea>
+          </div>
           <div class="agent-error" id="agentClientError"></div>
         </div>
 
@@ -2533,8 +2539,9 @@
         const name = document.getElementById('agentClientName').value.trim();
         const phone = document.getElementById('agentClientPhone').value.trim();
         const area = document.getElementById('agentClientArea').value.trim();
+        const notes = document.getElementById('agentClientNotes').value.trim();
         msg = 'طلب من بوابة الوكلاء — WOLF GEORGIA INVESTMENT\n- اسم الوكيل: ' + agentName + '\n- اسم الزبون: ' + name +
-          '\n- رقم هاتف الزبون: ' + phone + '\n- منطقة الزبون: ' + (area || '—') + '\n' + prefs + '\n\nالخيارات التي اختارها الزبون:\n' + lines +
+          '\n- رقم هاتف الزبون: ' + phone + '\n- منطقة الزبون: ' + (area || '—') + (notes ? '\n- ملاحظات عن الزبون: ' + notes : '') + '\n' + prefs + '\n\nالخيارات التي اختارها الزبون:\n' + lines +
           '\n\nأرجو التواصل مع الزبون بتفاصيل هذه الوحدات.';
       } else {
         msg = 'مرحباً، استخدمت أداة «دلّني على الفرصة المناسبة» وأرغب بتفاصيل أكثر عن الخيارات التالية:\n' + lines +
@@ -2649,6 +2656,7 @@
         document.getElementById('agentClientName').value = '';
         document.getElementById('agentClientPhone').value = '';
         document.getElementById('agentClientArea').value = '';
+        document.getElementById('agentClientNotes').value = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
