@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
-<head><style id="wg-palette">:root{--wg-ink:#3a3a3a;--wg-beige:#ffdfbe;--wg-white:#ffffff;--wg-tint:#fff8f0;--wg-line:#f3c896}</style>
+<head><style id="wg-palette">:root{--wg-ink:#3a3a3a;--wg-beige:#ffdfbe;--wg-white:#3a3a3a;--wg-tint:#3a3a3a;--wg-line:#f3c896}</style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3CCSMT32R"></script>
 <script>
@@ -41,9 +41,9 @@
   <style>
     :root {
       --gold-primary: #ffdfbe;
-      --gold-light: #fff8f0;
+      --gold-light: #ffdfbe;
       --gold-muted: oklch(72% .012 75);
-      --gold-dark: #fff8f0;
+      --gold-dark: #ffdfbe;
       --obsidian-bg: #ffffff;
       --card-bg: #ffffff;
     }
@@ -73,17 +73,17 @@
 
     .card-velvet {
       background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.98) 100%);
-      box-shadow: 0 20px 50px rgba(58,58,58,0.16), inset 0 1px 0 rgba(255,223,190,0.27);
+      box-shadow: 0 20px 50px rgba(58,58,58,0.048), inset 0 1px 0 rgba(255,223,190,0.486);
       transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .card-velvet:hover {
       transform: translateY(-4px);
-      box-shadow: 0 30px 60px rgba(58,58,58,0.16), 0 0 30px rgba(255,223,190,0.144), inset 0 1px 0 rgba(255,223,190,0.54);
+      box-shadow: 0 30px 60px rgba(58,58,58,0.048), 0 0 30px rgba(255,223,190,0.259), inset 0 1px 0 rgba(255,223,190,0.9);
     }
 
     .bg-luxury-pattern {
-      background-image: radial-gradient(rgba(255,223,190,0.064) 1px, transparent 0);
+      background-image: radial-gradient(rgba(255,223,190,0.102) 1px, transparent 0);
       background-size: 36px 36px;
     }
 
@@ -118,7 +118,7 @@
       100% { background-position: -200% center; }
     }
     @keyframes titleGlowPulse {
-      0%, 100% { filter: drop-shadow(0 0 6px rgba(255,223,190,0.45)); }
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(255,223,190,0.81)); }
       50% { filter: drop-shadow(0 0 18px rgba(255,223,190,0.9)); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -180,8 +180,8 @@
 
   <!-- Ambient Luxury Lights -->
   <div class="fixed inset-0 bg-luxury-pattern opacity-70 pointer-events-none z-0"></div>
-  <div class="fixed top-0 right-1/3 w-[700px] h-[700px] bg-[rgba(255,223,190,0.08)] rounded-full blur-[200px] pointer-events-none"></div>
-  <div class="fixed bottom-1/3 left-1/4 w-[600px] h-[600px] bg-[rgba(255,223,190,0.064)] rounded-full blur-[180px] pointer-events-none"></div>
+  <div class="fixed top-0 right-1/3 w-[700px] h-[700px] bg-[rgba(255,223,190,0.128)] rounded-full blur-[200px] pointer-events-none"></div>
+  <div class="fixed bottom-1/3 left-1/4 w-[600px] h-[600px] bg-[rgba(255,223,190,0.102)] rounded-full blur-[180px] pointer-events-none"></div>
 
   <!-- Main Container -->
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
@@ -252,7 +252,7 @@
             </div>
 
             <div>
-              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fff8f0] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffdfbe] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
                 <span>الوجهة الاستراتيجية الأولى 🇵🇸</span>
                 <span class="text-[rgba(58,58,58,0.72)] font-mono-tech">Jericho Gate, West Bank</span>
               </div>
@@ -295,7 +295,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="shield-check" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">أمان عقاري وطابو كوشان رسمي</h3>
@@ -303,7 +303,7 @@
                 سندات ملكية رسمية ومفرزة مع بنية تحتية نموذجية متكاملة تشمل شبكات الكهرباء، المياه، والألياف الضوئية.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>تسجيل قانوني فوري ومضمون</span>
             </div>
@@ -311,7 +311,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="sun" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">مشتى فلسطين الأول وسياحة دائمة</h3>
@@ -319,7 +319,7 @@
                 طقس مشمس ودافئ طوال أشهر الشتاء يجذب مئات الآلاف من الزوار، مما يجعل تأجير الشاليهات والفلل استثماراً عالي المردود.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>تدفق مالي أسبوعي وسنوي مستمر</span>
             </div>
@@ -327,7 +327,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="trending-up" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">ندرة الأراضي وتضاعف القيمة</h3>
@@ -335,7 +335,7 @@
                 المخطط الهيكلي المحدد والمغلق يعزز من القيمة التراكمية السنوية للأراضي مع كل مرحلة تطوير جديدة.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>حفظ وتنمية الثروات العائلية</span>
             </div>
@@ -367,7 +367,7 @@
             </div>
 
             <div>
-              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fff8f0] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffdfbe] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
                 <span>الوجهة الاستثمارية الأوروبية 🇬🇪</span>
                 <span class="text-[rgba(58,58,58,0.72)] font-mono-tech">Republic of Georgia</span>
               </div>
@@ -404,7 +404,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="badge-check" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">إقامة مستثمر رسمية وعائلية</h3>
@@ -412,7 +412,7 @@
                 منح حق الإقامة القانونية في جورجيا للمستثمر وأفراد عائلته عند شراء عقار بقيمة تبدأ من 100 ألف دولار.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>تملك حر 100% لجميع الجنسيات</span>
             </div>
@@ -420,7 +420,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="dollar-sign" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">عوائد مدفوعة بالدولار الأمريكي</h3>
@@ -428,7 +428,7 @@
                 إيرادات إيجارية بالعملة الصعبة مدفوعة بتدفق سياحي أوروبي وعالمي يتجاوز 7 ملايين سائح سنوياً.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>تحويل مباشر لحساباتك البنكية الدولية</span>
             </div>
@@ -436,7 +436,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="file-check" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">0% ضرائب وسرعة في الإجراءات</h3>
@@ -444,7 +444,7 @@
                 انعدام ضريبة الشراء والتملك، مع إمكانية تسجيل العقار ونقل الملكية رسمياً في دقائق معدودة عبر السجل العقاري.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>دولة مرشحة رسمياً للاتحاد الأوروبي</span>
             </div>
@@ -477,7 +477,7 @@
             </div>
 
             <div>
-              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fff8f0] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffdfbe] border border-gold-subtle text-[#3a3a3a] text-xs font-semibold mb-3">
                 <span>عاصمة المال العالمية 🇦🇪</span>
                 <span class="text-[rgba(58,58,58,0.72)] font-mono-tech">Dubai, United Arab Emirates</span>
               </div>
@@ -513,7 +513,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="award" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">الإقامة الذهبية الشاملة (10 سنوات)</h3>
@@ -521,7 +521,7 @@
                 تمنح تلقائياً للمستثمرين العقاريين (بقيمة 2 مليون درهم فأكثر) دون الحاجة لكفيل، وتجدد مدى الحياة لك ولعائلتك.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>تسهيلات مصرفية وتجارية كاملة</span>
             </div>
@@ -529,7 +529,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="percent" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">0% ضرائب على الدخل والأرباح</h3>
@@ -537,7 +537,7 @@
                 إعفاء ضريبي كامل بنسبة 100% على عوائد الإيجار وأرباح إعادة البيع مع حرية تامة في تحويل الأموال دولياً.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>الدرهم مرتبط بسعر صرف ثابت بالدولار</span>
             </div>
@@ -545,7 +545,7 @@
 
           <div class="reveal-card rounded-2xl bg-[rgba(255,255,255,0.6)] border border-gold-subtle p-4 sm:p-8 flex flex-col justify-between hover:border-gold-hairline transition-all">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#fff8f0] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
+              <div class="w-12 h-12 rounded-2xl bg-[#ffdfbe] text-[#3a3a3a] flex items-center justify-center mb-5 border border-gold-subtle">
                 <i data-lucide="globe" class="w-6 h-6"></i>
               </div>
               <h3 class="text-lg font-bold font-serif-luxury text-[#3a3a3a] mb-2">أعلى مؤشرات الأمان والطلب العالمي</h3>
@@ -553,7 +553,7 @@
                 تصنف دبي ضمن أكثر مدن العالم أماناً وجودة في المعيشة، مع طلب إيجاري دولي مستمر على مدار العام.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.065)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
+            <div class="mt-6 pt-4 border-t border-[rgba(58,58,58,0.14)] flex items-center gap-2 text-xs text-[#3a3a3a] font-bold">
               <i data-lucide="check-circle" class="w-4 h-4 text-[#3a3a3a]"></i>
               <span>توثيق رسمي فوري لدى أراضي دبي (DLD)</span>
             </div>
@@ -581,8 +581,8 @@
       <div class="overflow-x-auto rounded-3xl border border-gold-hairline bg-[rgba(255,255,255,0.9)] backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
         <table class="w-full text-right border-collapse text-xs sm:text-sm min-w-[680px]">
           <thead>
-            <tr class="bg-gradient-to-b from-[#fff8f0] to-[rgba(255,248,240,0.6)] border-b border-gold-hairline">
-              <th class="p-5 sm:p-6 sticky right-0 bg-[#fff8f0] text-[rgba(58,58,58,0.72)] font-serif-luxury text-sm sm:text-base font-normal tracking-wide">المعيار الاستثماري</th>
+            <tr class="bg-gradient-to-b from-[#ffdfbe] to-[rgba(255,223,190,0.96)] border-b border-gold-hairline">
+              <th class="p-5 sm:p-6 sticky right-0 bg-[#ffdfbe] text-[rgba(58,58,58,0.72)] font-serif-luxury text-sm sm:text-base font-normal tracking-wide">المعيار الاستثماري</th>
               <th class="p-5 sm:p-6 text-[#3a3a3a] font-serif-luxury text-base sm:text-lg font-bold">
                 <span class="flex items-center justify-center gap-2">🇵🇸 <span>بوابة أريحا</span></span>
               </th>
@@ -595,19 +595,19 @@
             </tr>
           </thead>
           <tbody class="text-[rgba(58,58,58,0.72)] font-light">
-            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.064)]">
+            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.102)]">
               <td class="p-5 sm:p-6 sticky right-0 bg-[rgba(255,255,255,0.95)] font-bold text-[#3a3a3a] flex items-center gap-2.5"><i data-lucide="target" class="w-4 h-4 text-[#3a3a3a] shrink-0"></i><span>الهدف الأساسي</span></td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a]">نمو رأسمالي سنوي متسارع + استجمام عائلي</td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a]">عائد إيجار بالدولار + إقامة مستثمر أوروبية</td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a]">حفظ وتنمية الثروات + إقامة ذهبية 10 سنوات</td>
             </tr>
-            <tr class="border-b border-gold-subtle bg-[rgba(255,223,190,0.048)] transition-colors hover:bg-[rgba(255,223,190,0.096)]">
+            <tr class="border-b border-gold-subtle bg-[rgba(255,223,190,0.077)] transition-colors hover:bg-[rgba(255,223,190,0.154)]">
               <td class="p-5 sm:p-6 sticky right-0 bg-[rgba(255,255,255,0.95)] font-bold text-[#3a3a3a] flex items-center gap-2.5"><i data-lucide="trending-up" class="w-4 h-4 text-[#3a3a3a] shrink-0"></i><span>متوسط العائد السنوي (ارتفاع قيمة العقار)</span></td>
               <td class="p-5 sm:p-6 text-center"><span class="inline-block px-3.5 py-1.5 rounded-full border border-gold-hairline font-mono-tech font-bold text-[#3a3a3a]">7% – 9%</span></td>
               <td class="p-5 sm:p-6 text-center"><span class="inline-block px-3.5 py-1.5 rounded-full border border-gold-hairline font-mono-tech font-bold text-[#3a3a3a]">10% – 14%</span></td>
               <td class="p-5 sm:p-6 text-center"><span class="inline-block px-3.5 py-1.5 rounded-full border border-gold-hairline font-mono-tech font-bold text-[#3a3a3a]">7% – 10%</span></td>
             </tr>
-            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.064)]">
+            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.102)]">
               <td class="p-5 sm:p-6 sticky right-0 bg-[rgba(255,255,255,0.95)] font-bold text-[#3a3a3a] flex items-center gap-2.5"><i data-lucide="key" class="w-4 h-4 text-[#3a3a3a] shrink-0"></i><span>العائد الإيجاري السنوي المتوقع</span></td>
               <td class="p-5 sm:p-6 text-center"><span class="inline-block px-3.5 py-1.5 rounded-full border border-gold-hairline font-mono-tech font-bold text-[#3a3a3a]">6% – 8%</span></td>
               <td class="p-5 sm:p-6 text-center">
@@ -617,13 +617,13 @@
                 <span class="inline-block px-3.5 py-1.5 rounded-full border border-gold-hairline font-mono-tech font-bold text-[#3a3a3a]">6% – 8%</span>
               </td>
             </tr>
-            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.064)]">
+            <tr class="border-b border-gold-subtle transition-colors hover:bg-[rgba(255,223,190,0.102)]">
               <td class="p-5 sm:p-6 sticky right-0 bg-[rgba(255,255,255,0.95)] font-bold text-[#3a3a3a] flex items-center gap-2.5"><i data-lucide="receipt" class="w-4 h-4 text-[#3a3a3a] shrink-0"></i><span>الضرائب العقارية</span></td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a] font-semibold">رسوم طابو رمزية</td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a] font-semibold">0% ضريبة تملك وشراء</td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a] font-semibold">0% ضريبة دخل وأرباح رأسمالية</td>
             </tr>
-            <tr class="transition-colors hover:bg-[rgba(255,223,190,0.064)]">
+            <tr class="transition-colors hover:bg-[rgba(255,223,190,0.102)]">
               <td class="p-5 sm:p-6 sticky right-0 bg-[rgba(255,255,255,0.95)] font-bold text-[#3a3a3a] flex items-center gap-2.5"><i data-lucide="file-signature" class="w-4 h-4 text-[#3a3a3a] shrink-0"></i><span>سند الملكية</span></td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a]">كوشان طابو رسمي مفرز</td>
               <td class="p-5 sm:p-6 text-center text-[#3a3a3a]">تملك حر 100% للأجانب</td>
@@ -663,14 +663,14 @@
     document.querySelectorAll('.reveal-card').forEach(el => revealObserver.observe(el));
   </script>
   <style>
-.wa-float-g{position:fixed;bottom:24px;left:24px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 4px 16px rgba(58,58,58,0.105);transition:transform .2s ease,box-shadow .2s ease;text-decoration:none}
-.wa-float-g:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(58,58,58,0.135)}
+.wa-float-g{position:fixed;bottom:24px;left:24px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 4px 16px rgba(58,58,58,0.032);transition:transform .2s ease,box-shadow .2s ease;text-decoration:none}
+.wa-float-g:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(58,58,58,0.041)}
 .wa-float-g svg{width:28px;height:28px;fill:#3a3a3a}
 .wa-float-g:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:wa-pulse-g 2.2s ease-out infinite;z-index:-1}
 @keyframes wa-pulse-g{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
 @media(prefers-reduced-motion:reduce){.wa-float-g:before{animation:none}}
 @media(max-width:700px){.wa-float-g{bottom:16px;left:16px;width:48px;height:48px}.wa-float-g svg{width:25px;height:25px}}
-.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(255,255,255,0.92);color:#3a3a3a;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(58,58,58,0.195);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}
+.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(255,255,255,0.92);color:#3a3a3a;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(58,58,58,0.14);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}
 @keyframes chatHintPulse-g{0%,100%{opacity:.85;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @media(max-width:700px){.chat-hint-g{bottom:20px;right:70px;font-size:.6rem;padding:4px 9px}}
 </style>

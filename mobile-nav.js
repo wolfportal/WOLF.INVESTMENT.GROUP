@@ -35,24 +35,24 @@
     '@media(max-width:' + BP + 'px){' +
       (cfg.hide ? cfg.hide.split(',').map(function (s) { return s.trim() + '{display:none!important}'; }).join('') : '') +
       '.mnav-host{position:relative}' +
-      '.mnav-btn{display:grid;place-items:center;width:46px;height:46px;padding:0;margin-inline-start:auto;flex:0 0 auto;border:1px solid rgba(243,200,150,0.55);border-radius:12px;background:#fff8f0;color:#3a3a3a;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}' +
+      '.mnav-btn{display:grid;place-items:center;width:46px;height:46px;padding:0;margin-inline-start:auto;flex:0 0 auto;border:1px solid rgba(243,200,150,0.55);border-radius:12px;background:#ffdfbe;color:#3a3a3a;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}' +
       '.mnav-btn svg{width:28px;height:28px;display:block;pointer-events:none}' +
       '.mnav-btn:focus-visible,.mnav-close:focus-visible,.mnav-drawer a:focus-visible,.mnav-langs button:focus-visible{outline:2px solid #f3c896;outline-offset:2px}' +
       '.mnav-backdrop{display:block;position:fixed;inset:0;z-index:10000;background:rgba(255,255,255,0.6);opacity:0;pointer-events:none;transition:opacity .3s}' +
       '.mnav-backdrop.show{opacity:1;pointer-events:auto}' +
-      '.mnav-drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;right:0;width:min(84vw,330px);z-index:10001;background:#ffffff;color:#3a3a3a;box-shadow:-20px 0 60px rgba(58,58,58,0.15);border-left:1px solid rgba(58,58,58,0.13);padding:18px 22px 28px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s linear .35s;font-family:"Tajawal","Cairo",system-ui,sans-serif;text-align:start}' +
-      '.mnav-drawer.ltr{right:auto;left:0;border-left:0;border-right:1px solid rgba(58,58,58,0.13);box-shadow:20px 0 60px rgba(58,58,58,0.15);transform:translateX(-105%)}' +
+      '.mnav-drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;right:0;width:min(84vw,330px);z-index:10001;background:#ffffff;color:#3a3a3a;box-shadow:-20px 0 60px rgba(58,58,58,0.045);border-left:1px solid rgba(58,58,58,0.14);padding:18px 22px 28px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s linear .35s;font-family:"Tajawal","Cairo",system-ui,sans-serif;text-align:start}' +
+      '.mnav-drawer.ltr{right:auto;left:0;border-left:0;border-right:1px solid rgba(58,58,58,0.14);box-shadow:20px 0 60px rgba(58,58,58,0.045);transform:translateX(-105%)}' +
       '.mnav-drawer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.16,1,.3,1)}' +
       '.mnav-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}' +
       '.mnav-title{font-size:.8rem;letter-spacing:.12em;color:rgba(58,58,58,0.55);font-weight:700}' +
-      '.mnav-close{width:40px;height:40px;border-radius:10px;border:1px solid rgba(58,58,58,0.182);background:#fff8f0;color:#3a3a3a;font-size:1.3rem;line-height:1;cursor:pointer}' +
-      '.mnav-links a{display:block;padding:14px 4px;font-size:1rem;font-weight:500;color:#3a3a3a;text-decoration:none;border-bottom:1px solid rgba(58,58,58,0.13)}' +
+      '.mnav-close{width:40px;height:40px;border-radius:10px;border:1px solid rgba(58,58,58,0.14);background:#ffdfbe;color:#3a3a3a;font-size:1.3rem;line-height:1;cursor:pointer}' +
+      '.mnav-links a{display:block;padding:14px 4px;font-size:1rem;font-weight:500;color:#3a3a3a;text-decoration:none;border-bottom:1px solid rgba(58,58,58,0.14)}' +
       '.mnav-links a.active{color:#3a3a3a;font-weight:700}' +
       '.mnav-extra{margin-top:18px}' +
       '.mnav-extra a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border:1px solid rgba(243,200,150,0.55);border-radius:999px;color:#3a3a3a;text-decoration:none;font-weight:700}' +
       '.mnav-social{display:flex;justify-content:center;gap:10px;margin-top:22px}' +
       '.mnav-social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}' +
-      '.mnav-langs{display:flex;justify-content:center;gap:4px;align-self:center;margin-top:18px;padding:4px;border:1px solid rgba(58,58,58,0.13);border-radius:9px;background:#fff8f0}' +
+      '.mnav-langs{display:flex;justify-content:center;gap:4px;align-self:center;margin-top:18px;padding:4px;border:1px solid rgba(58,58,58,0.14);border-radius:9px;background:#ffdfbe}' +
       '.mnav-langs button{border:0;background:transparent;color:rgba(58,58,58,0.7);font:700 .85rem "Tajawal",sans-serif;padding:7px 12px;border-radius:6px;cursor:pointer}' +
       '.mnav-langs button.active{background:#ffdfbe;color:#111}' +
       'html.mnav-lock,html.mnav-lock body{overflow:hidden}' +
