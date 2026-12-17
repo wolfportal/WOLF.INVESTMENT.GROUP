@@ -1126,8 +1126,8 @@
     <div class="agent-modal-box" id="agentModalBox">
       <img src="img/ext/zWkj8NVC-WOLF-GATE-53.png" alt="WOLF GEORGIA INVESTMENT" style="height:64px;margin:0 auto 10px;">
       <h3 id="agentModalTitle" class="font-serif-luxury text-lg font-bold text-[#3a3a3a] mb-1">بوابة الوكلاء</h3>
-      <p class="text-xs text-[rgba(58,58,58,0.72)] mb-5">أدخل رمز الدخول الخاص بوكلاء WOLF GEORGIA INVESTMENT</p>
-      <input type="password" id="agentPassword" class="agent-input text-center" placeholder="رمز الدخول" autocomplete="current-password" style="direction:ltr;">
+      <p class="text-xs text-[rgba(58,58,58,0.72)] mb-5">أدخل اسم المستخدم وكلمة المرور الخاصة بك كوكيل لدى WOLF GEORGIA INVESTMENT</p>
+      <input type="text" id="agentUser" class="agent-input text-center" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:ltr;margin-bottom:10px;"><input type="password" id="agentPassword" class="agent-input text-center" placeholder="كلمة المرور" autocomplete="current-password" style="direction:ltr;">
       <div class="agent-error" id="agentPasswordError"></div>
       <button type="button" id="agentLoginBtn" class="calc-lock-btn w-full py-3 rounded-xl text-black font-extrabold text-sm mt-3">دخول</button>
       <button type="button" id="agentCancelBtn" class="w-full mt-3 text-xs text-[rgba(58,58,58,0.72)] hover:underline">إلغاء</button>
@@ -2622,28 +2622,54 @@
       const modal = document.getElementById('agentModal');
       modal.classList.add('open');
       document.getElementById('agentPasswordError').textContent = '';
-      const input = document.getElementById('agentPassword');
-      input.value = ''; input.classList.remove('invalid');
-      setTimeout(() => input.focus(), 50);
+      const input = document.getElementById('agentPassword'), user = document.getElementById('agentUser');
+      input.value = ''; input.classList.remove('invalid'); user.classList.remove('invalid');
+      setTimeout(() => (user.value ? input : user).focus(), 50);
     }
     function closeAgentModal() { document.getElementById('agentModal').classList.remove('open'); }
     async function tryAgentLogin() {
-      const input = document.getElementById('agentPassword');
-      const err = document.getElementById('agentPasswordError');
-      if (!input.value) { err.textContent = 'أدخل رمز الدخول.'; input.classList.add('invalid'); return; }
-      const h = await hashPass(input.value);
-      if (h === AGENT_PASS_HASH) {
+      const AG = { key: 'AIzaSyAkdcSawwGJqElS0jSIygBxwiRkCrI3N-U', fs: 'https://firestore.googleapis.com/v1/projects/wolf-investment-group/databases/(default)/documents/' };
+      const userIn = document.getElementById('agentUser'), input = document.getElementById('agentPassword');
+      const err = document.getElementById('agentPasswordError'), btn = document.getElementById('agentLoginBtn');
+      const user = userIn.value.trim().toLowerCase(), pass = input.value;
+      const bad = (t) => {
+        err.textContent = t; input.classList.add('invalid');
+        const box = document.getElementById('agentModalBox');
+        box.classList.remove('agent-shake'); void box.offsetWidth; box.classList.add('agent-shake');
+      };
+      if (!user) { err.textContent = 'أدخل اسم المستخدم.'; userIn.classList.add('invalid'); userIn.focus(); return; }
+      if (!pass) { err.textContent = 'أدخل كلمة المرور.'; input.classList.add('invalid'); input.focus(); return; }
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'جاري التحقق…'; err.textContent = '';
+      try {
+        const m = await fetch(AG.fs + 'agentLogin/' + encodeURIComponent(user) + '?key=' + AG.key);
+        if (m.status === 404) { bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); return; }
+        if (!m.ok) throw new Error('lookup ' + m.status);
+        const L = (await m.json()).fields || {};
+        if (L.active && L.active.booleanValue === false) { bad('هذا الحساب موقوف — تواصل مع إدارة WOLF GEORGIA INVESTMENT.'); return; }
+        const a = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + AG.key, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: L.email && L.email.stringValue, password: pass, returnSecureToken: true }) });
+        if (!a.ok) { bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); input.select(); return; }
+        const t = await a.json(), H = { 'Authorization': 'Bearer ' + t.idToken, 'Content-Type': 'application/json' };
+        const d = await fetch(AG.fs + 'agents/' + t.localId, { headers: H });
+        if (!d.ok) { bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); return; }
+        const F = (await d.json()).fields || {};
+        if (F.active && F.active.booleanValue === false) { bad('هذا الحساب موقوف — تواصل مع إدارة WOLF GEORGIA INVESTMENT.'); return; }
+        fetch(AG.fs + 'agents/' + t.localId + '?updateMask.fieldPaths=lastLogin', { method: 'PATCH', headers: H, body: JSON.stringify({ fields: { lastLogin: { timestampValue: new Date().toISOString() } } }) }).catch(() => {});
+        const name = (F.name && F.name.stringValue) || user;
+        const nm = document.getElementById('agentName'); if (nm) { nm.value = name; try { saveAgentName(); } catch (e) {} }
+        try { sessionStorage.setItem('wolfAgentUser', JSON.stringify({ u: user, n: name })); } catch (e) {}
+        input.value = '';
         closeAgentModal();
         setAgentMode(true);
         document.getElementById('investment-matcher').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        err.textContent = 'رمز الدخول غير صحيح. حاول مرة أخرى.';
-        input.classList.add('invalid');
-        const box = document.getElementById('agentModalBox');
-        box.classList.remove('agent-shake'); void box.offsetWidth; box.classList.add('agent-shake');
-        input.select();
-      }
+      } catch (e) {
+        bad('تعذّر الاتصال — تأكد من الإنترنت وحاول مرة أخرى.');
+      } finally { btn.disabled = false; btn.textContent = label; }
     }
+    document.addEventListener('DOMContentLoaded', () => {
+      const u = document.getElementById('agentUser');
+      if (u) u.addEventListener('keydown', (e) => { u.classList.remove('invalid'); if (e.key === 'Enter') document.getElementById('agentPassword').focus(); });
+    });
     function setupAgentPortal() {
       document.getElementById('agentNavLink').addEventListener('click', (e) => {
         e.preventDefault();
