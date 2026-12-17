@@ -232,7 +232,7 @@ main.content li[data-t^="d"]::before{content:"";flex:none;width:40px;height:40px
 .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 45%,rgba(0,0,0,.12) 100%)!important}
 /* phones: the intro video shows whole and wide (16:9), title just under it */
 @media(max-width:768px){
-  section.hero:has(video){height:auto!important;min-height:0!important;display:block!important;padding:0!important;margin-top:72px!important;background:#fff!important}
+  section.hero:has(video){height:auto!important;min-height:0!important;display:block!important;padding:0!important;margin-top:0!important;background:#fff!important}
   section.hero:has(video) video{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:16 / 9;object-fit:cover!important;filter:none!important;transform:none!important}
   section.hero:has(video):after{display:none!important}
   section.hero:has(video) .hero-copy{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:22px 20px 10px!important;text-align:center!important;max-width:none!important}
