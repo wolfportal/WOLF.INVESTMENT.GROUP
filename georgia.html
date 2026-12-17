@@ -3060,6 +3060,11 @@ footer{padding:26px 32px!important;border-radius:16px!important;margin-top:48px!
 .marquee-logo-box .wg-word{font-family:Cairo,Tajawal,sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.06em;color:#3a3a3a;text-transform:uppercase;white-space:nowrap}
 /* lighter white shade over the journey photos */
 .wmth-shade{background:linear-gradient(270deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.42) 40%,rgba(255,255,255,0) 72%)!important}
+/* client view of «دلّني على فرصتي»: only the five option boxes — no property write-up, no city name (city stays in the filter).
+   Agents (body.agent-mode) keep the full view. */
+body:not(.agent-mode) #investment-matcher .wm-stage-wrap{display:none!important}
+body:not(.agent-mode) #investment-matcher .wm-opt-city{display:none!important}
+body:not(.agent-mode) #investment-matcher .wm-opt.is-active::after{display:none!important}
 </style>
 <script id="wg-cat">/* beige glitter: mark every beige surface so it gets the fine sparkle texture */
 (function(){
