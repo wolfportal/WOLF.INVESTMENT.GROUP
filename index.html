@@ -344,6 +344,7 @@ const slides=[['img/slides/villa-107-fY50jkyd-87.jpg','فلل فاخرة','فل�
 </script>
 <script src="mobile-nav-light.js?v=3" data-header="nav.topbar .topbar-inner" data-hide="#nav,#hamburger" data-lang="#nav .lang-switcher button" data-social="#nav .social" data-extra="#apNav" defer></script>
 <script src="budget-calc-light.js?v=2" defer></script>
+<script src="wg/i18n-dict.js?v=1"></script><script src="wg/i18n.js?v=1"></script>
 <style id="wg-fix">/* ===== WOLF light identity: white · charcoal #3a3a3a · beige #f0e5d6 ===== */
 ::selection{background:#f0e5d6;color:#3a3a3a}
 html,body{background:#ffffff}
@@ -355,7 +356,7 @@ footer a{color:#f0e5d6!important}
 .hero:has(video,img) video,.hero:has(video,img)>img{filter:brightness(.55)!important}
 .hero:has(video,img) .hero-copy,.hero:has(video,img) .hero-copy h1,.hero:has(video,img) .hero-copy h1 span,.hero:has(video,img) .hero-copy h2{color:#fff!important}
 .hero:has(video,img) .hero-copy p,.hero:has(video,img) .hero-copy small{color:rgba(255,255,255,.88)!important}
-.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.12) 60%,#ffffff 100%)!important}
+.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,.22) 100%)!important}
 /* page headers without media: beige band */
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero){background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important;color:#3a3a3a!important;border-bottom:0!important}
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero)::before{display:none!important}
@@ -397,6 +398,17 @@ header.topbar .wg-social a{width:29px;height:29px}
 .mnav-close,.mnav-langs{background:rgba(255,255,255,.7)!important}
 .mnav-backdrop{background:rgba(58,58,58,.28)!important}
 @media(max-width:1024px){nav.site-topbar .site-nav.open,nav.site-topbar .site-nav.is-open,nav.site-topbar .site-nav.active{background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important}}
+/* four-language switcher added to Georgia gallery and Why invest */
+.wg-ls{display:inline-flex;gap:2px;padding:3px;border:1px solid #d8c4a8;border-radius:9px;background:#fff;flex:none}
+.wg-ls button{border:0;background:transparent;color:#3a3a3a;font:600 .74rem/1 inherit;padding:6px 8px;border-radius:6px;cursor:pointer}
+.wg-ls button.active{background:#f0e5d6}
+@media(max-width:900px){nav .wg-ls{display:none}}
+/* left-to-right languages: the long Georgia-gallery menu stays inside the bar */
+@media(max-width:1600px){html[dir=ltr] nav.site-topbar .wg-social{display:none}}
+html[dir=ltr] nav.site-topbar .site-nav a{font-size:.74rem!important}
+html[dir=ltr] nav.site-topbar .site-nav{gap:2px 10px!important}
+nav.site-topbar .site-logo{flex-shrink:0!important}
+html[dir=ltr] nav.site-topbar .site-nav{flex-wrap:wrap!important;justify-content:flex-end!important;min-width:0}
 /* ===== WOLF · luxury layer ===== */
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -456,6 +468,22 @@ section.hero:has(video):after{background:linear-gradient(180deg,transparent 88%,
 .slides-section .slide-media video{object-fit:cover!important}
 @media(max-width:700px){.slides-section .slider{width:calc(100vw - 20px)!important;height:62vw!important}}
 .slides-section .slide:nth-child(1) .slide-media img{object-position:center 72%!important}
+/* no white haze over photos and videos — only a soft dark shade where text sits */
+.gate:after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.42) 100%)!important}
+section.hero:has(video):after{background:none!important}
+.slide:after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)!important}
+.slide .slide-copy,.slide .slide-copy *,.slide h3,.slide p{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.gate .gate-copy h2,.gate .gate-copy p{color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+/* phones: the two videos show whole and wide (16:9), with their words just under them */
+@media(max-width:768px){
+  section.hero:has(video),section.gate:has(video){height:auto!important;min-height:0!important;display:block!important;padding:0!important;background:#fff!important}
+  section.hero:has(video){margin-top:72px!important}
+  section.hero:has(video) video,section.gate:has(video) video{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:16 / 9;object-fit:cover!important;transform:none!important}
+  section.hero:has(video):after,section.gate:has(video):after{display:none!important}
+  section.hero:has(video) .hero-copy,section.gate:has(video) .gate-copy{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:22px 20px 26px!important;text-align:center!important;max-width:none!important;width:auto!important;background:transparent!important}
+  section.hero:has(video) .hero-copy h1,section.hero:has(video) .hero-copy h1 span,section.hero:has(video) .hero-copy p,section.gate:has(video) .gate-copy h2,section.gate:has(video) .gate-copy p{color:#3a3a3a!important;text-shadow:none!important}
+  section.hero:has(video) .hero-copy h1{font-size:1.65rem!important;line-height:1.35!important}
+}
 </style>
 <script id="wg-cat">/* beige glitter: mark every beige surface so it gets the fine sparkle texture */
 (function(){

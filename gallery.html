@@ -1156,8 +1156,8 @@ body.ag-mode .ag-panel{display:block}
     </div>
   </div>
   <script>
-    const PRICE_SHEET_PASSWORD = "200514008";
-    const PRICE_SHEET_URL = "https://byantech-my.sharepoint.com/:x:/g/personal/accounting_wolfgate-pal_com/IQAv760p_T-mRp0lizUefktaAbuMg73cu8CTjyLrO_WT4o0";
+    // price guide link is stored encrypted; only the right password can open it (nothing readable in the page)
+    const PRICE_SHEET_LOCK = {s:"KVCMOI1H/GLeWiaJbKezZw==", i:"C8VFLw6BB9Bw5BrH", c:"YPbTS7IBfA3hAOfOAlbRn9h3gwE2DHFnd6O3eAXVt749DkaWRRzt8M4sR8Wzi5DaXgnthIiYYeMFphkT5XPO2RMODfZ85SNgkhImJLmv5AF8R3c9m/MEsfZVtv0mvkukdy/vIsfCLgXZ7Itga0aJZZp9JzwkMhnkktGmLTn9cE5PfTM536T7TgTvfEpc"};
     function openPriceSheetGate(){
       document.getElementById('priceSheetModal').style.display='flex';
       document.getElementById('priceSheetError').style.display='none';
@@ -1167,12 +1167,18 @@ body.ag-mode .ag-panel{display:block}
     function closePriceSheetGate(){
       document.getElementById('priceSheetModal').style.display='none';
     }
-    function checkPriceSheetPassword(){
+    async function checkPriceSheetPassword(){
       const val=document.getElementById('priceSheetPasswordInput').value;
-      if(val===PRICE_SHEET_PASSWORD){
+      const win=window.open('about:blank','_blank');
+      try{
+        const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+        const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(val),'PBKDF2',false,['deriveKey']);
+        const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(PRICE_SHEET_LOCK.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+        const url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(PRICE_SHEET_LOCK.i)},key,b64(PRICE_SHEET_LOCK.c)));
         closePriceSheetGate();
-        window.open(PRICE_SHEET_URL,'_blank');
-      } else {
+        if(win){ win.location.href=url; } else { window.location.href=url; }
+      }catch(e){
+        if(win) win.close();
         document.getElementById('priceSheetError').style.display='block';
       }
     }
@@ -1743,9 +1749,9 @@ document.querySelector('.video-panoramic video').addEventListener('loadedmetadat
 .wa-float-g:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:wa-pulse-g 2.2s ease-out infinite;z-index:-1}
 @keyframes wa-pulse-g{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
 @media(prefers-reduced-motion:reduce){.wa-float-g:before{animation:none}}
-@media(max-width:700px){.wa-float-g{bottom:16px;left:16px;width:48px;height:48px}
-.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(16,16,16,.92);color:#f5f3ef;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}}
-.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(16,16,16,.92);color:#f5f3ef;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}.chat-hint-g{bottom:20px;right:70px;font-size:.6rem;padding:4px 9px}
+@media(max-width:700px){
+.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(16,16,16,.92);color:#f5f3ef;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}
+.chat-hint-g{position:fixed;bottom:26px;right:88px;z-index:9998;background:rgba(16,16,16,.92);color:#f5f3ef;font-size:.68rem;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;animation:chatHintPulse-g 3.2s ease-in-out infinite}}.chat-hint-g{bottom:20px;right:70px;font-size:.6rem;padding:4px 9px}.chat-hint-g{bottom:20px;right:70px;font-size:.6rem;padding:4px 9px}
 @media(max-width:700px){.chat-hint-g{bottom:20px;right:70px;font-size:.6rem;padding:4px 9px}}
 
 @media (max-width: 600px) {
@@ -2648,6 +2654,7 @@ document.querySelector('.video-panoramic video').addEventListener('loadedmetadat
 <script src="mobile-nav-light.js?v=3" data-social=".wg-social" data-header="header.topbar" data-hide="#topbarNav,.hamburger-btn,.topbar-actions .lang-switcher" data-lang=".topbar-actions .lang-switcher button" defer></script>
 <script src="budget-calc-light.js?v=2" defer></script>
 <script src="jg-offer.js?v=1" defer></script>
+<script src="wg/i18n-dict.js?v=1"></script><script src="wg/i18n.js?v=1"></script>
 <style id="wg-fix">/* ===== WOLF light identity: white · charcoal #3a3a3a · beige #f0e5d6 ===== */
 ::selection{background:#f0e5d6;color:#3a3a3a}
 html,body{background:#ffffff}
@@ -2659,7 +2666,7 @@ footer a{color:#f0e5d6!important}
 .hero:has(video,img) video,.hero:has(video,img)>img{filter:brightness(.55)!important}
 .hero:has(video,img) .hero-copy,.hero:has(video,img) .hero-copy h1,.hero:has(video,img) .hero-copy h1 span,.hero:has(video,img) .hero-copy h2{color:#fff!important}
 .hero:has(video,img) .hero-copy p,.hero:has(video,img) .hero-copy small{color:rgba(255,255,255,.88)!important}
-.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.12) 60%,#ffffff 100%)!important}
+.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,.22) 100%)!important}
 /* page headers without media: beige band */
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero){background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important;color:#3a3a3a!important;border-bottom:0!important}
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero)::before{display:none!important}
@@ -2701,6 +2708,17 @@ header.topbar .wg-social a{width:29px;height:29px}
 .mnav-close,.mnav-langs{background:rgba(255,255,255,.7)!important}
 .mnav-backdrop{background:rgba(58,58,58,.28)!important}
 @media(max-width:1024px){nav.site-topbar .site-nav.open,nav.site-topbar .site-nav.is-open,nav.site-topbar .site-nav.active{background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important}}
+/* four-language switcher added to Georgia gallery and Why invest */
+.wg-ls{display:inline-flex;gap:2px;padding:3px;border:1px solid #d8c4a8;border-radius:9px;background:#fff;flex:none}
+.wg-ls button{border:0;background:transparent;color:#3a3a3a;font:600 .74rem/1 inherit;padding:6px 8px;border-radius:6px;cursor:pointer}
+.wg-ls button.active{background:#f0e5d6}
+@media(max-width:900px){nav .wg-ls{display:none}}
+/* left-to-right languages: the long Georgia-gallery menu stays inside the bar */
+@media(max-width:1600px){html[dir=ltr] nav.site-topbar .wg-social{display:none}}
+html[dir=ltr] nav.site-topbar .site-nav a{font-size:.74rem!important}
+html[dir=ltr] nav.site-topbar .site-nav{gap:2px 10px!important}
+nav.site-topbar .site-logo{flex-shrink:0!important}
+html[dir=ltr] nav.site-topbar .site-nav{flex-wrap:wrap!important;justify-content:flex-end!important;min-width:0}
 /* ===== WOLF · luxury layer ===== */
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -2731,6 +2749,15 @@ html body .wg-glit.wg-glit{background-image:linear-gradient(160deg,#e4d3bb 0%,#f
 .jg-tray .tr-l>b{color:#f0e5d6!important}
 /* beige presence */
 .exhibition-hero{background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important}
+/* phones: map buttons in tidy rows, layer switch at the bottom */
+@media(max-width:700px){
+  .map-overlay-top{position:absolute!important;top:10px!important;left:10px!important;right:10px!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;transform:none!important;width:auto!important;max-width:none!important}
+  .map-overlay-top .map-btn{font-size:.78rem!important;padding:7px 11px!important;margin:0!important}
+  .map-overlay-top .map-btn-jericho{flex:1 1 100%!important;justify-content:center!important}
+  .map-overlay-top .map-btn-jericho span{white-space:normal!important}
+  .map-controls-right{top:auto!important;bottom:12px!important;left:10px!important;right:auto!important;flex-direction:row!important}
+  .map-controls-right .map-style-btn{font-size:.76rem!important;padding:6px 10px!important}
+}
 /* ===== luxury catalogue: every photo at its own shape, airy grid ===== */
 .properties-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important;gap:96px 52px!important;align-items:start!important}
 @media(min-width:1180px){.properties-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -2808,6 +2835,12 @@ main.catalog{gap:96px 52px!important;align-items:start!important}
 .property-specs .spec-item{column-gap:8px!important;padding:12px 10px!important}
 .property-specs .spec-icon{width:28px!important;height:28px!important}
 .property-specs .spec-icon i{font-size:.9rem!important}
+/* phones: action buttons never overflow their pill */
+@media(max-width:600px){
+  .property-actions{grid-template-columns:1fr 1fr!important}
+  .property-actions>*:first-child{grid-column:1/-1}
+  .property-actions>*{font-size:.86rem!important;white-space:nowrap;padding:8px 10px!important;min-width:0}
+}
 </style>
 <script id="wg-cat">/* beige glitter: mark every beige surface so it gets the fine sparkle texture */
 (function(){

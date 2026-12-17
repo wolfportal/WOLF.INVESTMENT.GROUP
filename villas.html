@@ -799,6 +799,7 @@ applyPropertyOverridesVillas();
 </script>
 <script src="mobile-nav-light.js?v=3" data-social=".wg-social" data-header="header.top" data-hide="header.top nav,header.top .langs" data-lang="header.top .langs button" defer></script>
 <script src="budget-calc-light.js?v=2" defer></script>
+<script src="wg/i18n-dict.js?v=1"></script><script src="wg/i18n.js?v=1"></script>
 <style id="wg-fix">/* ===== WOLF light identity: white · charcoal #3a3a3a · beige #f0e5d6 ===== */
 ::selection{background:#f0e5d6;color:#3a3a3a}
 html,body{background:#ffffff}
@@ -810,7 +811,7 @@ footer a{color:#f0e5d6!important}
 .hero:has(video,img) video,.hero:has(video,img)>img{filter:brightness(.55)!important}
 .hero:has(video,img) .hero-copy,.hero:has(video,img) .hero-copy h1,.hero:has(video,img) .hero-copy h1 span,.hero:has(video,img) .hero-copy h2{color:#fff!important}
 .hero:has(video,img) .hero-copy p,.hero:has(video,img) .hero-copy small{color:rgba(255,255,255,.88)!important}
-.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.12) 60%,#ffffff 100%)!important}
+.hero:has(video,img):after{background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,.22) 100%)!important}
 /* page headers without media: beige band */
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero){background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important;color:#3a3a3a!important;border-bottom:0!important}
 .hero:not(:has(video,img,iframe)):not(.mall-embedded-wrap .hero)::before{display:none!important}
@@ -852,6 +853,17 @@ header.topbar .wg-social a{width:29px;height:29px}
 .mnav-close,.mnav-langs{background:rgba(255,255,255,.7)!important}
 .mnav-backdrop{background:rgba(58,58,58,.28)!important}
 @media(max-width:1024px){nav.site-topbar .site-nav.open,nav.site-topbar .site-nav.is-open,nav.site-topbar .site-nav.active{background:linear-gradient(160deg,#e4d3bb 0%,#f7f0e6 55%,#ffffff 100%)!important}}
+/* four-language switcher added to Georgia gallery and Why invest */
+.wg-ls{display:inline-flex;gap:2px;padding:3px;border:1px solid #d8c4a8;border-radius:9px;background:#fff;flex:none}
+.wg-ls button{border:0;background:transparent;color:#3a3a3a;font:600 .74rem/1 inherit;padding:6px 8px;border-radius:6px;cursor:pointer}
+.wg-ls button.active{background:#f0e5d6}
+@media(max-width:900px){nav .wg-ls{display:none}}
+/* left-to-right languages: the long Georgia-gallery menu stays inside the bar */
+@media(max-width:1600px){html[dir=ltr] nav.site-topbar .wg-social{display:none}}
+html[dir=ltr] nav.site-topbar .site-nav a{font-size:.74rem!important}
+html[dir=ltr] nav.site-topbar .site-nav{gap:2px 10px!important}
+nav.site-topbar .site-logo{flex-shrink:0!important}
+html[dir=ltr] nav.site-topbar .site-nav{flex-wrap:wrap!important;justify-content:flex-end!important;min-width:0}
 /* ===== WOLF · luxury layer ===== */
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -950,6 +962,12 @@ main.catalog{gap:96px 52px!important;align-items:start!important}
 .property-specs .spec-item{column-gap:8px!important;padding:12px 10px!important}
 .property-specs .spec-icon{width:28px!important;height:28px!important}
 .property-specs .spec-icon i{font-size:.9rem!important}
+/* phones: action buttons never overflow their pill */
+@media(max-width:600px){
+  .property-actions{grid-template-columns:1fr 1fr!important}
+  .property-actions>*:first-child{grid-column:1/-1}
+  .property-actions>*{font-size:.86rem!important;white-space:nowrap;padding:8px 10px!important;min-width:0}
+}
 </style>
 <script id="wg-cat">/* beige glitter: mark every beige surface so it gets the fine sparkle texture */
 (function(){
