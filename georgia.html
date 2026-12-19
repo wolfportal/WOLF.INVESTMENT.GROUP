@@ -2845,7 +2845,7 @@ s.querySelector('.iw-close').addEventListener('click',function(){pick(null);go(s
         if (m.status === 404) { bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); return; }
         if (!m.ok) throw new Error('lookup ' + m.status);
         const L = (await m.json()).fields || {};
-        if (L.active && L.active.booleanValue === false) { bad('هذا الحساب موقوف — تواصل مع إدارة WOLF GEORGIA INVESTMENT.'); return; }
+        if (L.active && L.active.booleanValue === false) { bad('هذا الحساب موقوف — تواصل مع إدارة WOLF GEORGIA INVESTMENT.'); return; } if (L.scope && L.scope.stringValue === 'jericho') { bad('هذا الحساب مفعّل لبوابة وكلاء بوابة أريحا فقط.'); return; }
         const a = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + AG.key, { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: L.email && L.email.stringValue, password: pass, returnSecureToken: true }) });
         if (!a.ok) { bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); input.select(); return; }

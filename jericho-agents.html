@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>بوابة الوكلاء — بوابة أريحا · WOLF INVESTMENT GROUP</title>
+<link rel="icon" href="img/ext/d1Dwq36D-1111.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+<style>
+:root{--ink:#3a3a3a;--dim:rgba(58,58,58,.66);--line:rgba(216,196,168,.6);--soft:#faf6f0;--beige:#f3eadc;--gold:#c9a97f;--gold2:#a8844f;--ok:#2e7d55;--bad:#b0483a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbf7f1 0,#fff 420px);min-height:100vh}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top img{height:46px;display:block}
+.top .links{display:flex;gap:8px;flex-wrap:wrap}
+.top .links a,.top .links button{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 140px}
+.hero{text-align:center;margin:10px 0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.3px;color:var(--gold2);background:var(--beige);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+h1{font-family:'Cairo',sans-serif;font-size:clamp(1.5rem,3.4vw,2.2rem);margin:14px 0 6px;font-weight:800}
+.hero p{margin:0;color:var(--dim);font-size:.98rem;line-height:1.8}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px -22px rgba(120,90,50,.35)}
+/* login */
+#login{max-width:430px;margin:0 auto;text-align:center}
+.lock{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--beige);border:1px solid var(--line);font-size:26px;color:var(--gold2)}
+#login h2{margin:0 0 6px;font-size:1.2rem}
+#login p{margin:0 0 18px;color:var(--dim);font-size:.9rem;line-height:1.7}
+label{display:block;font-size:.82rem;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;outline:none;font-size:.95rem}
+.in:focus{border-color:var(--gold)}
+.in.invalid{border-color:#e06b6b;background:#fff8f7}
+.f{margin-bottom:12px;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:.92rem;cursor:pointer;text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,#d8bb92,#b8925e);border-color:#b8925e;color:#fff}
+.btn.wa{background:#25a35a;border-color:#25a35a;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.full{width:100%}
+.err{color:var(--bad);font-size:.85rem;min-height:1.3em;margin:8px 0}
+/* portal */
+#portal{display:none}
+.hi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.hi b{font-size:1.05rem}
+.hi small{display:block;color:var(--dim);font-size:.82rem;margin-top:2px}
+.sec{margin-bottom:20px}
+.sec h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.02rem}
+.sec h3 .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.85rem;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:820px){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.filters{grid-template-columns:1fr}}
+.count{font-size:.85rem;color:var(--dim);margin:0 0 12px}
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.props{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.props{grid-template-columns:1fr}}
+.p{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column}
+.p:hover{border-color:var(--gold)}
+.p.on{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,169,127,.25)}
+.p .ph{position:relative;aspect-ratio:16/10;background:var(--beige)}
+.p .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.p .cat{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800}
+.p .tick{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.94);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;color:transparent}
+.p.on .tick{background:var(--gold2);border-color:var(--gold2);color:#fff}
+.p .bd{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p .code{font-size:.75rem;font-weight:800;color:var(--gold2);direction:ltr;text-align:right}
+.p h4{margin:0;font-size:.98rem;line-height:1.5}
+.p .sp{display:flex;flex-wrap:wrap;gap:6px}
+.p .sp span{font-size:.74rem;background:var(--soft);border:1px solid #efe3d2;border-radius:8px;padding:3px 8px}
+.p .pr{margin-top:auto;padding-top:8px;border-top:1px dashed #eadcc8}
+.p .pr b{font-size:1.05rem;direction:ltr;unicode-bidi:isolate}
+.p .pr small{display:block;font-size:.76rem;color:var(--dim);margin-top:2px}
+.p .more{font-size:.76rem;font-weight:700;color:var(--gold2);text-decoration:none;align-self:flex-start}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:30px}
+/* bottom bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:40;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(120,90,50,.4);padding:12px 18px;display:none}
+.bar .in2{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bar .sel{font-weight:800}
+.bar .sel small{display:block;font-weight:500;color:var(--dim);font-size:.78rem}
+.bar .acts{display:flex;flex-wrap:wrap;gap:8px}
+.bar .err{margin:0;width:100%;min-height:0}
+@media(max-width:600px){.bar .acts{width:100%}.bar .acts .btn{flex:1;padding:11px 10px;font-size:.84rem}}
+.load{text-align:center;color:var(--dim);padding:30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="gallery.html"><img src="img/ext/d1Dwq36D-1111.png" alt="WOLF INVESTMENT GROUP"></a>
+  <div class="links">
+    <a href="gallery.html"><i class="ph-bold ph-buildings"></i> معرض العقارات</a>
+    <button type="button" id="out" style="display:none"><i class="ph-bold ph-sign-out"></i> خروج</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><i class="ph-bold ph-handshake"></i> WOLF GATE · بوابة أريحا</span>
+    <h1>بوابة الوكلاء</h1>
+    <p>سجّل زبونك، اختر له العقارات المناسبة من بوابة أريحا، وابعت الطلب للشركة أو العقارات للزبون على واتساب.</p>
+  </div>
+
+  <!-- login -->
+  <div class="card" id="login">
+    <div class="lock"><i class="ph-bold ph-lock-key"></i></div>
+    <h2>دخول الوكلاء</h2>
+    <p>ادخل باسم المستخدم وكلمة المرور اللي وصلتك من إدارة WOLF INVESTMENT GROUP.</p>
+    <div class="f"><label for="lu">اسم المستخدم</label><input class="in" id="lu" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="f"><label for="lp">كلمة المرور</label><input class="in" id="lp" type="password" dir="ltr" autocomplete="current-password"></div>
+    <div class="err" id="lerr" aria-live="polite"></div>
+    <button type="button" class="btn gold full" id="lgo">دخول</button>
+  </div>
+
+  <!-- portal -->
+  <div id="portal">
+    <div class="hi"><div><b id="hiName"></b><small>وكيل معتمد — بوابة أريحا</small></div></div>
+
+    <div class="card sec">
+      <h3><span class="n">1</span> بيانات الزبون</h3>
+      <div class="grid">
+        <div class="f"><label for="cName">اسم الزبون *</label><input class="in" id="cName" autocomplete="off" placeholder="الاسم الكامل"></div>
+        <div class="f"><label for="cPhone">رقم هاتف الزبون (واتساب) *</label><input class="in" id="cPhone" type="tel" dir="ltr" autocomplete="off" placeholder="+970 59 123 4567"></div>
+        <div class="f"><label for="cArea">منطقة الزبون</label><input class="in" id="cArea" autocomplete="off" placeholder="المدينة / المنطقة"></div>
+        <div class="f"><label for="cGoal">الغرض</label><select class="in" id="cGoal"><option value="">—</option><option>سكن</option><option>استثمار وتأجير</option><option>ادخار طويل الأمد</option></select></div>
+        <div class="f"><label for="cPay">طريقة الدفع المفضّلة</label><select class="in" id="cPay"><option value="">—</option><option>كاش</option><option>تقسيط</option></select></div>
+        <div class="f"><label for="cBudget">الميزانية التقريبية (₪)</label><input class="in" id="cBudget" inputmode="numeric" dir="ltr" placeholder="1,000,000"></div>
+        <div class="f wide"><label for="cNotes">ملاحظات عن الزبون</label><textarea class="in" id="cNotes" rows="2" maxlength="600" placeholder="أي تفاصيل عن طلب الزبون (اختياري)"></textarea></div>
+      </div>
+    </div>
+
+    <div class="card sec">
+      <h3><span class="n">2</span> اختر العقارات المناسبة</h3>
+      <div class="chips" id="cats"></div>
+      <div class="filters">
+        <div><label for="fMax">أعلى سعر (₪)</label><input class="in" id="fMax" inputmode="numeric" dir="ltr" placeholder="بدون حد"></div>
+        <div><label for="fPay">الدفع</label><select class="in" id="fPay"><option value="">الكل</option><option value="installment">تقسيط</option><option value="cash">كاش</option></select></div>
+        <div><label for="fQ">بحث برقم العقار</label><input class="in" id="fQ" dir="ltr" placeholder="D-83"></div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="props" id="props"><div class="load">جاري تحميل العقارات…</div></div>
+    </div>
+  </div>
+</main>
+
+<div class="bar" id="bar"><div class="in2">
+  <div class="sel"><span id="selN">0</span> عقار مختار<small>اكبس على أي عقار لاختياره أو إلغائه</small></div>
+  <div class="acts">
+    <button type="button" class="btn gold" id="toCo"><i class="ph-bold ph-paper-plane-tilt"></i> إرسال الطلب للشركة</button>
+    <button type="button" class="btn wa" id="toCl"><i class="ph-bold ph-whatsapp-logo"></i> إرسال للزبون على واتساب</button>
+  </div>
+  <div class="err" id="berr" aria-live="polite"></div>
+</div></div>
+
+<script>
+(function () {
+'use strict';
+var KEY = 'AIzaSyAkdcSawwGJqElS0jSIygBxwiRkCrI3N-U';
+var FS = 'https://firestore.googleapis.com/v1/projects/wolf-investment-group/databases/(default)/documents/';
+var CO_WA = '972544228985';
+var SITE = 'https://wolfportal.github.io/WOLF.INVESTMENT.GROUP/';
+var SKEY = 'wolfJgAgent', CKEY = 'wolfJgAgentClient';
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var ils = function (n) { return Math.round(n).toLocaleString('en-US') + ' ₪'; };
+var num = function (v) { var n = Number(String(v || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+var AG = null, ITEMS = [], PICK = {}, CAT = '';
+
+/* ---------------- login (per-agent accounts, managed from the admin panel) ---------------- */
+function scopeOk(s) { return s === 'jericho' || s === 'both'; }
+async function login() {
+  var u = $('lu').value.trim().toLowerCase(), p = $('lp').value, e = $('lerr'), b = $('lgo');
+  var bad = function (t) { e.textContent = t; };
+  $('lu').classList.toggle('invalid', !u); $('lp').classList.toggle('invalid', !p);
+  if (!u || !p) return bad('أدخل اسم المستخدم وكلمة المرور.');
+  b.disabled = true; b.textContent = 'جاري التحقق…'; e.textContent = '';
+  try {
+    var m = await fetch(FS + 'agentLogin/' + encodeURIComponent(u) + '?key=' + KEY);
+    if (m.status === 404) return bad('اسم المستخدم أو كلمة المرور غير صحيحة.');
+    if (!m.ok) throw new Error('lookup');
+    var L = (await m.json()).fields || {};
+    if (L.active && L.active.booleanValue === false) return bad('هذا الحساب موقوف — تواصل مع إدارة WOLF INVESTMENT GROUP.');
+    if (!scopeOk(L.scope && L.scope.stringValue)) return bad('هذا الحساب غير مفعّل لبوابة أريحا — تواصل مع الإدارة.');
+    var a = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: L.email && L.email.stringValue, password: p, returnSecureToken: true }) });
+    if (!a.ok) { $('lp').select(); return bad('اسم المستخدم أو كلمة المرور غير صحيحة.'); }
+    var t = await a.json(), H = { 'Authorization': 'Bearer ' + t.idToken, 'Content-Type': 'application/json' };
+    var d = await fetch(FS + 'agents/' + t.localId, { headers: H });
+    if (!d.ok) return bad('اسم المستخدم أو كلمة المرور غير صحيحة.');
+    var F = (await d.json()).fields || {};
+    if (F.active && F.active.booleanValue === false) return bad('هذا الحساب موقوف — تواصل مع إدارة WOLF INVESTMENT GROUP.');
+    fetch(FS + 'agents/' + t.localId + '?updateMask.fieldPaths=lastLogin', { method: 'PATCH', headers: H, body: JSON.stringify({ fields: { lastLogin: { timestampValue: new Date().toISOString() } } }) }).catch(function () {});
+    AG = { u: u, n: (F.name && F.name.stringValue) || u, ph: (F.phone && F.phone.stringValue) || '' };
+    try { sessionStorage.setItem(SKEY, JSON.stringify(AG)); } catch (x) {}
+    $('lp').value = ''; enter();
+  } catch (x) { bad('تعذّر الاتصال — تأكد من الإنترنت وحاول مرة أخرى.'); }
+  finally { b.disabled = false; b.textContent = 'دخول'; }
+}
+function logout() {
+  try { sessionStorage.removeItem(SKEY); sessionStorage.removeItem(CKEY); } catch (x) {}
+  location.reload();
+}
+function enter() {
+  $('login').style.display = 'none'; $('portal').style.display = 'block'; $('bar').style.display = 'block'; $('out').style.display = '';
+  $('hiName').textContent = 'أهلاً ' + AG.n;
+  restoreClient(); if (!ITEMS.length) loadData();
+}
+
+/* ---------------- client form (kept for this browser session) ---------------- */
+var CF = ['cName', 'cPhone', 'cArea', 'cGoal', 'cPay', 'cBudget', 'cNotes'];
+function saveClient() { var o = {}; CF.forEach(function (k) { o[k] = $(k).value; }); o.pick = Object.keys(PICK); try { sessionStorage.setItem(CKEY, JSON.stringify(o)); } catch (x) {} }
+function restoreClient() {
+  var o = {}; try { o = JSON.parse(sessionStorage.getItem(CKEY) || '{}'); } catch (x) {}
+  CF.forEach(function (k) { if (o[k] != null) $(k).value = o[k]; });
+  (o.pick || []).forEach(function (k) { PICK[k] = 1; });
+}
+CF.forEach(function (k) { $(k).addEventListener('input', function () { $(k).classList.remove('invalid'); $('berr').textContent = ''; saveClient(); }); });
+
+/* ---------------- properties: live from the public gallery + dashboard overrides ---------------- */
+function fsj(v) {
+  if (!v || 'nullValue' in v) return null;
+  if ('booleanValue' in v) return v.booleanValue; if ('integerValue' in v) return +v.integerValue; if ('doubleValue' in v) return v.doubleValue;
+  if ('stringValue' in v) return v.stringValue; if ('timestampValue' in v) return v.timestampValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsj);
+  if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; Object.keys(f).forEach(function (k) { o[k] = fsj(f[k]); }); return o; }
+  return null;
+}
+function parseSite(html) {
+  var g = function (re) { var m = html.match(re); return m ? JSON.parse(m[1]) : null; };
+  var d = { ready: g(/const readyData = (\[[\s\S]*?\]);\n/), shell: g(/const shellData = (\[[\s\S]*?\]);\n/), lands: g(/const landsData = (\[[\s\S]*?\]);\n/),
+    priceMap: g(/const priceMap = (\{[\s\S]*?\});/), payPlan: g(/const payPlan = (\{[\s\S]*?\});/) };
+  var u = html.match(/var units=(\[[\s\S]*?\]);/), gs = html.indexOf('<section class="gallery-section">');
+  var imgs = gs > -1 ? (html.slice(gs, html.indexOf('</section>', gs)).match(/src="([^"]+)"/g) || []).map(function (x) { return x.slice(5, -1); }) : [];
+  d.mall = { units: u ? JSON.parse(u[1].replace(/([{,])\s*([a-zA-Z_]+)\s*:/g, '$1"$2":')) : [], images: imgs };
+  if (!d.ready || !d.priceMap) throw new Error('parse');
+  return d;
+}
+function sqm(v) { v = String(v || '').replace(/m²|م²/g, '').trim(); return v ? v + ' م²' : ''; }
+function build(D) {
+  var P = D.priceMap || {}, PP = D.payPlan || {}, out = [];
+  var plan = function (k) { var p = PP[k]; return p ? { down: p[0], pct: p[1], months: p[2], monthly: p[3] } : null; };
+  (D.ready || []).forEach(function (p) {
+    var id = String(p.id).replace(/^#/, ''), resort = p.kind === 'resort';
+    out.push({ key: 'r:' + id, cat: 'ready', id: id, title: p.stage === 'finishing' ? 'فيلا في المراحل النهائية للتشطيب' : resort ? 'منتجع شاليهات' : p.kind === 'chalet' ? 'شاليه فاخر' : 'فيلا مستقلة',
+      sub: p.type === 'back' ? 'نظام باك تو باك' : p.type === 'standalone' ? 'نظام منفرد' : '', price: P[p.id] || P[id] || 0, pay: p.pay, plan: plan(p.id) || plan(id),
+      specs: [['أرض', sqm(p.land)], ['بناء', sqm(p.build)], ['نوم', p.rooms ? p.rooms + ' غرف' : ''], ['ماستر', p.master], ['بركة', p.pool ? p.pool + ' م' : '']].filter(function (s) { return s[1]; }),
+      img: (p.images || [])[0] || p.img || '', sold: !!p.sold || p.pay === 'sold' });
+  });
+  (D.shell || []).forEach(function (p) {
+    var id = String(p.id);
+    out.push({ key: 's:' + id, cat: 'shell', id: id, title: p.kind === 'chalet' ? 'شاليه عظم' : 'فيلا عظم', sub: '', price: P[id] || 0, pay: p.pay, plan: plan(id),
+      specs: [['أرض', sqm(p.land)], ['بناء', sqm(p.build)], ['نوم', +p.rooms ? p.rooms + ' غرف' : ''], ['ماستر', p.master], ['بركة', p.pool ? p.pool + ' م' : '']].filter(function (s) { return s[1]; }),
+      img: (p.images && p.images[0]) || p.img || '', sold: p.pay === 'sold' || !!p.sold });
+  });
+  (D.lands || []).forEach(function (l) {
+    var id = String(l.id), pr = P[id] || 0, cls = l.class === 'commercial' ? 'تجاري' : l.class === 'residential' ? 'سكني' : 'سياحي', pct = id === 'GH-1' ? 50 : 30, pl = null;
+    if (l.pay !== 'cash' && pr && l.months) { var dn = Math.round(pr * pct / 100); pl = { down: dn, pct: pct, months: l.months, monthly: Math.round((pr - dn) / l.months) }; }
+    out.push({ key: 'l:' + id, cat: 'land', id: id, title: (l.type === 'plot' ? 'قطعة أرض' : 'جزء من قطعة') + ' — ' + cls, sub: '', price: pr, pay: l.pay, plan: pl,
+      specs: [['المساحة', sqm(l.area)], ['التصنيف', cls], ['الملكية', 'طابو']], img: 'img/ext/Xvz61xgH-IMG-20260706-WA0034.jpg', sold: !!l.sold });
+  });
+  ((D.mall || {}).units || []).forEach(function (u) {
+    out.push({ key: 'm:' + u.id, cat: 'mall', id: 'M-' + u.id, title: 'محل تجاري رقم ' + u.id + ' — المول التجاري', sub: '', price: u.price, pay: 'installment',
+      plan: { down: u.down, pct: Math.round(u.down / u.price * 100), months: 36, monthly: u.monthly },
+      specs: [['المساحة', u.total + ' م²'], ['الأبواب', u.doors === 1 ? 'باب واحد' : 'بابين']], img: ((D.mall || {}).images || [])[0] || '', sold: !!u.sold });
+  });
+  return out.filter(function (p) { return !p.sold; });
+}
+async function loadData() {
+  try {
+    var r = await fetch('gallery.html?v=' + Date.now(), { cache: 'no-store' });
+    var D = parseSite(await r.text());
+    try {
+      var o = await fetch(FS + 'property_overrides?pageSize=300&key=' + KEY);
+      if (o.ok) ((await o.json()).documents || []).forEach(function (doc) {
+        var id = decodeURIComponent(doc.name.split('/').pop()), dd = fsj({ mapValue: { fields: doc.fields || {} } });
+        var arr = dd.category === 'shell' ? D.shell : dd.category === 'land' ? D.lands : D.ready;
+        var i = arr.findIndex(function (p) { return p.id === id; }), mg = Object.assign({}, dd, { id: id });
+        delete mg.category; delete mg._deleted;
+        if (dd._deleted) { if (i > -1) arr.splice(i, 1); } else if (i > -1) Object.assign(arr[i], mg); else arr.push(mg);
+        if (typeof dd.price === 'number') D.priceMap[id] = dd.price;
+      });
+    } catch (x) {}
+    ITEMS = build(D);
+  } catch (x) { $('props').innerHTML = '<div class="empty">تعذّر تحميل العقارات — حدّث الصفحة.</div>'; return; }
+  renderCats(); render();
+}
+var CATS = [['', 'الكل'], ['ready', 'فلل وشاليهات جاهزة'], ['shell', 'فلل وشاليهات عظم'], ['land', 'أراضي'], ['mall', 'المول التجاري']];
+var CATN = { ready: 'جاهز', shell: 'عظم', land: 'أرض', mall: 'المول' };
+function renderCats() {
+  $('cats').innerHTML = CATS.map(function (c) {
+    var n = c[0] ? ITEMS.filter(function (p) { return p.cat === c[0]; }).length : ITEMS.length;
+    return n ? '<button type="button" class="chip' + (CAT === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + c[1] + ' (' + n + ')</button>' : '';
+  }).join('');
+  [].forEach.call($('cats').querySelectorAll('.chip'), function (b) { b.onclick = function () { CAT = b.dataset.c; renderCats(); render(); }; });
+}
+function payLine(p) {
+  if (p.pay === 'cash' || !p.plan) return p.pay === 'cash' ? 'كاش' : 'الدفع حسب الاتفاق';
+  return 'دفعة أولى ' + ils(p.plan.down) + ' · قسط ' + ils(p.plan.monthly) + ' × ' + p.plan.months + ' شهراً';
+}
+function render() {
+  var mx = num($('fMax').value), fp = $('fPay').value, q = $('fQ').value.trim().toLowerCase().replace(/^#/, '');
+  var list = ITEMS.filter(function (p) {
+    if (CAT && p.cat !== CAT) return false;
+    if (mx && p.price && p.price > mx) return false;
+    if (fp === 'cash' && p.pay !== 'cash') return false;
+    if (fp === 'installment' && !(p.pay !== 'cash' && p.plan)) return false;
+    if (q && String(p.id).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  $('count').textContent = list.length + ' عقار متاح' + (Object.keys(PICK).length ? ' · ' + Object.keys(PICK).length + ' مختار' : '');
+  $('props').innerHTML = list.length ? list.map(function (p) {
+    return '<div class="p' + (PICK[p.key] ? ' on' : '') + '" data-k="' + esc(p.key) + '" role="button" tabindex="0">' +
+      '<div class="ph">' + (p.img ? '<img loading="lazy" src="' + esc(p.img) + '" alt="">' : '') + '<span class="cat">' + CATN[p.cat] + '</span><span class="tick"><i class="ph-bold ph-check"></i></span></div>' +
+      '<div class="bd"><div class="code">' + esc(p.id) + '</div><h4>' + esc(p.title) + (p.sub ? ' — <span style="font-weight:500">' + esc(p.sub) + '</span>' : '') + '</h4>' +
+      '<div class="sp">' + p.specs.map(function (s) { return '<span>' + esc(s[0]) + ': ' + esc(s[1]) + '</span>'; }).join('') + '</div>' +
+      '<div class="pr"><b>' + (p.price ? ils(p.price) : 'السعر عند الطلب') + '</b><small>' + esc(payLine(p)) + '</small></div></div></div>';
+  }).join('') : '<div class="empty">ما في عقارات بهالشروط — جرّب تغيّر الفلتر.</div>';
+  [].forEach.call($('props').querySelectorAll('.p'), function (el) {
+    var tg = function () { var k = el.dataset.k; if (PICK[k]) delete PICK[k]; else PICK[k] = 1; el.classList.toggle('on', !!PICK[k]); updBar(); saveClient(); };
+    el.onclick = tg; el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } };
+  });
+  updBar();
+}
+function picked() { return ITEMS.filter(function (p) { return PICK[p.key]; }); }
+function updBar() {
+  var n = picked().length; $('selN').textContent = n; $('berr').textContent = '';
+  var mx = num($('fMax').value), fp = $('fPay').value;
+  $('count').textContent = $('count').textContent.replace(/ · \d+ مختار$/, '') + (n ? ' · ' + n + ' مختار' : '');
+}
+['fMax', 'fPay', 'fQ'].forEach(function (k) { $(k).addEventListener('input', render); });
+
+/* ---------------- WhatsApp ---------------- */
+function waNum(v) {
+  var d = String(v || '').trim(), plus = /^\+|^00/.test(d); d = d.replace(/\D/g, '').replace(/^00/, '');
+  if (plus) return d;
+  if (/^0(59|56)\d{7}$/.test(d)) return '970' + d.slice(1);
+  if (/^05\d{8}$/.test(d)) return '972' + d.slice(1);
+  if (/^(59|56)\d{7}$/.test(d)) return '970' + d;
+  return d;
+}
+function check(needPick) {
+  var e = $('berr'), miss = [];
+  if ($('cName').value.trim().length < 2) miss.push(['cName', 'اسم الزبون']);
+  if ($('cPhone').value.replace(/\D/g, '').length < 9) miss.push(['cPhone', 'رقم هاتف صحيح للزبون']);
+  CF.forEach(function (k) { $(k).classList.remove('invalid'); });
+  miss.forEach(function (m) { $(m[0]).classList.add('invalid'); });
+  if (miss.length) { e.textContent = 'أدخل ' + miss.map(function (m) { return m[1]; }).join(' و') + '.'; $(miss[0][0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); $(miss[0][0]).focus(); return false; }
+  if (needPick && !picked().length) { e.textContent = 'اختر عقاراً واحداً على الأقل.'; $('props').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; }
+  return true;
+}
+function line(p, i) {
+  return (i + 1) + ') ' + p.title + (p.sub ? ' — ' + p.sub : '') + ' [' + p.id + ']\n   ' + p.specs.map(function (s) { return s[0] + ': ' + s[1]; }).join(' | ') +
+    '\n   السعر: ' + (p.price ? ils(p.price) : 'عند الطلب') + ' — ' + payLine(p);
+}
+function openWa(n, text) { window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
+$('toCo').onclick = function () {
+  if (!check(false)) return;
+  var v = function (k) { return $(k).value.trim(); }, ps = picked();
+  var t = 'طلب من بوابة الوكلاء — بوابة أريحا\n- الوكيل: ' + AG.n + ' (' + AG.u + ')' + (AG.ph ? ' — ' + AG.ph : '') +
+    '\n- اسم الزبون: ' + v('cName') + '\n- هاتف الزبون: ' + v('cPhone') + '\n- منطقة الزبون: ' + (v('cArea') || '—') +
+    (v('cGoal') ? '\n- الغرض: ' + v('cGoal') : '') + (v('cPay') ? '\n- طريقة الدفع: ' + v('cPay') : '') + (num(v('cBudget')) ? '\n- الميزانية: ' + ils(num(v('cBudget'))) : '') +
+    (v('cNotes') ? '\n- ملاحظات: ' + v('cNotes') : '') +
+    (ps.length ? '\n\nالعقارات المختارة للزبون:\n' + ps.map(line).join('\n') : '') + '\n\nأرجو التواصل مع الزبون ومتابعة الطلب.';
+  openWa(CO_WA, t);
+};
+$('toCl').onclick = function () {
+  if (!check(true)) return;
+  var ps = picked(), nm = $('cName').value.trim().split(/\s+/)[0];
+  var t = 'مرحباً ' + nm + '،\nمعك ' + AG.n + ' — وكيل معتمد لدى WOLF INVESTMENT GROUP في مشروع بوابة أريحا.\n\n' +
+    (ps.length > 1 ? 'هذه العقارات المناسبة لطلبك:' : 'هذا العقار المناسب لطلبك:') + '\n\n' + ps.map(line).join('\n\n') +
+    '\n\nصور وتفاصيل أكثر في معرض العقارات:\n' + SITE + 'gallery.html\n\nبكون سعيد أرتّبلك معاينة أو أجاوبك على أي سؤال.';
+  openWa(waNum($('cPhone').value), t);
+};
+
+/* ---------------- boot ---------------- */
+$('lgo').onclick = login;
+$('lu').onkeydown = function (e) { $('lu').classList.remove('invalid'); if (e.key === 'Enter') $('lp').focus(); };
+$('lp').onkeydown = function (e) { $('lp').classList.remove('invalid'); if (e.key === 'Enter') login(); };
+$('out').onclick = logout;
+try { AG = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (x) {}
+if (AG) enter();
+})();
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ table.t th{background:var(--ink);color:#fff}
     <button class="btn" data-view="data">العقارات والبيانات</button>
     <button class="btn" data-view="history">سجل التعديلات</button>
     <button class="btn" data-view="staff" data-admin>الموظفين</button>
+    <button class="btn" data-view="agents" data-admin>الوكلاء</button>
     <button class="btn" data-view="settings" data-admin>الإعدادات</button>
     <span class="who" id="who"></span>
     <button class="btn sm" id="out">خروج</button>
@@ -114,6 +115,7 @@ table.t th{background:var(--ink);color:#fff}
     <div class="view" id="v-data"></div>
     <div class="view" id="v-history"></div>
     <div class="view" id="v-staff"></div>
+    <div class="view" id="v-agents"></div>
     <div class="view" id="v-settings"></div>
   </div>
       <div id="pend"><span>تعديلات بانتظار النشر: <span class="n" id="pendN">0</span></span><span id="pendList"></span>
@@ -793,6 +795,104 @@ async function saveStaff(a) {
 }
 function genPass() { var a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789', o = '', r = new Uint32Array(10); crypto.getRandomValues(r); for (var i = 0; i < 10; i++) o += a[r[i] % a.length]; return o; }
 
+
+/* ================= agents (admin) — accounts for the agents portals (Georgia / Jericho Gate) ================= */
+var AG_DOMAIN = 'agents.wolfgate-pal.com';
+var AG_SCOPE = { georgia: 'جورجيا', jericho: 'بوابة أريحا', both: 'الاثنين' };
+var AG_LINK = { georgia: 'https://wolfportal.github.io/WOLF.INVESTMENT.GROUP/georgia.html#agents', jericho: 'https://wolfportal.github.io/WOLF.INVESTMENT.GROUP/jericho-agents.html' };
+function agScope(a) { return AG_SCOPE[a.scope] ? a.scope : 'georgia'; }
+function agWhen(ts) { if (!ts) return '—'; var d = new Date(ts); return d.toLocaleDateString('en-GB') + ' ' + d.toTimeString().slice(0, 5); }
+function agMsg(name, user, pass, scope) {
+  var links = scope === 'both' ? 'بوابة وكلاء جورجيا: ' + AG_LINK.georgia + '\nبوابة وكلاء بوابة أريحا: ' + AG_LINK.jericho : 'رابط البوابة: ' + AG_LINK[scope];
+  return 'مرحباً ' + name + '،\nأهلاً بك في فريق وكلاء WOLF INVESTMENT GROUP.\n\nبيانات دخولك:\n' + links + '\nاسم المستخدم: ' + user + '\nكلمة المرور: ' + pass + '\n\nيرجى عدم مشاركة هذه البيانات مع أي شخص.';
+}
+async function agNewAcc(u, pass) { var em = u + '.' + Date.now().toString(36) + '@' + AG_DOMAIN, j = await idt('signUp', { email: em, password: pass, returnSecureToken: true }); return { uid: j.localId, email: em }; }
+function agFields(a, acc) {
+  var f = { name: V.s(a.name), username: V.s(a.username), phone: V.s(a.phone || ''), email: V.s(acc.email), active: V.b(a.active !== false), scope: V.s(a.scope || 'georgia'),
+    createdAt: a.createdAt ? { timestampValue: a.createdAt } : { timestampValue: new Date().toISOString() } };
+  if (a.lastLogin) f.lastLogin = { timestampValue: a.lastLogin };
+  return f;
+}
+async function agLoginDoc(a, acc) {
+  await fs('agentLogin/' + a.username + '?updateMask.fieldPaths=email&updateMask.fieldPaths=uid&updateMask.fieldPaths=active&updateMask.fieldPaths=scope', 'PATCH',
+    { fields: { email: V.s(acc.email), uid: V.s(acc.uid), active: V.b(a.active !== false), scope: V.s(a.scope || 'georgia') } });
+}
+async function agents() {
+  var v = $('v-agents');
+  if (S.email !== CFG.admin) { v.innerHTML = '<h2 style="margin-top:0">الوكلاء</h2><p class="msg err">إدارة الوكلاء بس من حساب الأدمن الرئيسي (' + CFG.admin + ').</p>'; return; }
+  v.innerHTML = '<p>جاري التحميل…</p>';
+  try {
+    var j = await fs('agents?pageSize=300'), list = ((j && j.documents) || []).map(plain).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar'); });
+    var opt = function (sel) { return Object.keys(AG_SCOPE).map(function (k) { return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + AG_SCOPE[k] + '</option>'; }).join(''); };
+    v.innerHTML = '<h2 style="margin-top:0">الوكلاء</h2><p style="color:var(--mute);font-size:13px;margin-top:-6px">حسابات بوابات الوكلاء — لكل وكيل اسم مستخدم وكلمة مرور، وبتحددي إذا بيدخل بوابة جورجيا أو بوابة أريحا أو الاثنين.</p>' +
+      '<div class="card" style="width:auto;max-width:760px;margin-bottom:16px"><h4 style="margin:0 0 6px">إضافة وكيل جديد</h4><div class="grid2">' +
+      '<div><label>اسم الوكيل</label><input id="aN" placeholder="الاسم الكامل"></div><div><label>رقم الهاتف</label><input id="aP" dir="ltr" placeholder="+970 59 123 4567"></div>' +
+      '<div><label>اسم المستخدم (إنجليزي)</label><input id="aU" dir="ltr" placeholder="ahmad.k" autocomplete="off"></div>' +
+      '<div><label>كلمة المرور</label><div style="display:flex;gap:6px"><input id="aK" dir="ltr" autocomplete="off" value="' + genPass() + '"><button class="btn sm" id="aGen">توليد</button></div></div>' +
+      '<div><label>البوابة</label><select id="aS">' + opt('jericho') + '</select></div></div>' +
+      '<div style="margin-top:12px"><button class="btn gold" id="aAdd">إضافة الوكيل</button></div><div class="msg" id="aMsg"></div><div id="aDone"></div></div>' +
+      '<div style="overflow:auto"><table class="t"><thead><tr><th>الوكيل</th><th>المستخدم</th><th>الهاتف</th><th>البوابة</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead><tbody>' +
+      (list.length ? list.map(function (a, i) {
+        var on = a.active !== false;
+        return '<tr><td><b>' + esc(a.name) + '</b></td><td dir="ltr" style="text-align:right">' + esc(a.username) + '</td><td dir="ltr" style="text-align:right">' + esc(a.phone || '—') + '</td>' +
+          '<td><select data-sc="' + i + '" style="width:auto;padding:5px 8px">' + opt(agScope(a)) + '</select></td>' +
+          '<td>' + (on ? '<span class="tag">فعّال</span>' : '<span class="tag off">موقوف</span>') + '</td><td dir="ltr" style="text-align:right;white-space:nowrap">' + agWhen(a.lastLogin) + '</td><td style="white-space:nowrap">' +
+          '<button class="btn sm" data-g="tog" data-i="' + i + '">' + (on ? 'إيقاف' : 'تفعيل') + '</button> <button class="btn sm" data-g="pw" data-i="' + i + '">كلمة مرور جديدة</button> <button class="btn sm red" data-g="del" data-i="' + i + '">حذف</button></td></tr>';
+      }).join('') : '<tr><td colspan="7" style="color:var(--mute)">ما في وكلاء لسا — أضيفي أول وكيل من فوق.</td></tr>') + '</tbody></table></div>';
+    var am = function (t, bad) { $('aMsg').className = 'msg ' + (bad ? 'err' : 'ok'); $('aMsg').textContent = t; };
+    var done = function (title, a, pass) {
+      $('aDone').innerHTML = '<div style="margin-top:10px;padding:12px 14px;border-radius:12px;border:1.5px dashed #c9a97f;background:#fff;font-size:13px;line-height:1.9"><b>' + esc(title) + '</b><br>الوكيل: ' + esc(a.name) +
+        ' · البوابة: ' + AG_SCOPE[a.scope] + '<br>اسم المستخدم: <b dir="ltr">' + esc(a.username) + '</b><br>كلمة المرور: <b dir="ltr">' + esc(pass) + '</b><div style="margin-top:8px"><button class="btn sm" id="aCopy">نسخ رسالة للوكيل (واتساب)</button></div></div>';
+      $('aCopy').onclick = function () { navigator.clipboard.writeText(agMsg(a.name, a.username, pass, a.scope)).then(function () { toast('تم نسخ الرسالة — الصقيها للوكيل على واتساب.'); }); };
+    };
+    $('aGen').onclick = function () { $('aK').value = genPass(); };
+    $('aAdd').onclick = async function () {
+      var a = { name: $('aN').value.trim(), phone: $('aP').value.trim(), username: $('aU').value.trim().toLowerCase(), scope: $('aS').value, active: true }, pass = $('aK').value.trim();
+      if (!a.name) return am('اكتبي اسم الوكيل.', true);
+      if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(a.username)) return am('اسم المستخدم بالإنجليزي: حروف صغيرة وأرقام و . أو _ (3 أحرف على الأقل).', true);
+      if (pass.length < 6) return am('كلمة المرور 6 أحرف على الأقل.', true);
+      $('aAdd').disabled = true; am('جاري إنشاء الحساب…');
+      try {
+        if (await fs('agentLogin/' + a.username)) throw E('TAKEN', 'اسم المستخدم مستخدم لوكيل آخر — اختاري اسماً غيره.');
+        var acc = await agNewAcc(a.username, pass);
+        await fs('agents?documentId=' + acc.uid, 'POST', { fields: agFields(a, acc) }); await agLoginDoc(a, acc);
+        await agents(); done('تمت إضافة الوكيل ✓', a, pass);
+      } catch (e) { am(e.code === 'PERMISSION' ? 'Firebase رفض العملية — تأكّدي إن قواعد الوكلاء موجودة بـ Firestore Rules.' : /WEAK_PASSWORD/.test(e.message) ? 'كلمة المرور قصيرة.' : e.message, true); $('aAdd').disabled = false; }
+    };
+    [].forEach.call(v.querySelectorAll('[data-sc]'), function (sl) {
+      sl.onchange = async function () {
+        var a = list[+sl.dataset.sc], sc = sl.value;
+        try {
+          await fs('agents/' + a._id + '?updateMask.fieldPaths=scope', 'PATCH', { fields: { scope: V.s(sc) } });
+          await fs('agentLogin/' + a.username + '?updateMask.fieldPaths=scope', 'PATCH', { fields: { scope: V.s(sc) } });
+          a.scope = sc; toast('تم ✓ — ' + a.name + ': ' + AG_SCOPE[sc]);
+        } catch (e) { toast(e.message, 6000); sl.value = agScope(a); }
+      };
+    });
+    [].forEach.call(v.querySelectorAll('[data-g]'), function (b) {
+      b.onclick = async function () {
+        var a = list[+b.dataset.i]; a.scope = agScope(a);
+        try {
+          if (b.dataset.g === 'tog') {
+            var on = a.active === false;
+            await fs('agents/' + a._id + '?updateMask.fieldPaths=active', 'PATCH', { fields: { active: V.b(on) } });
+            await fs('agentLogin/' + a.username + '?updateMask.fieldPaths=active', 'PATCH', { fields: { active: V.b(on) } });
+          }
+          if (b.dataset.g === 'pw') {
+            var p = prompt('كلمة المرور الجديدة للوكيل ' + a.name + ' (6 أحرف على الأقل):', genPass()); if (!p) return; p = p.trim();
+            if (p.length < 6) return toast('كلمة المرور 6 أحرف على الأقل.');
+            var acc = await agNewAcc(a.username, p);
+            await fs('agents?documentId=' + acc.uid, 'POST', { fields: agFields(a, acc) }); await agLoginDoc(a, acc); await fs('agents/' + a._id, 'DELETE');
+            await agents(); done('تم تغيير كلمة المرور ✓ — القديمة ما عادت تشتغل', a, p); return;
+          }
+          if (b.dataset.g === 'del') { if (!confirm('حذف الوكيل ' + a.name + ' نهائياً؟ ما رح يقدر يدخل بعدها.')) return; await fs('agents/' + a._id, 'DELETE'); await fs('agentLogin/' + a.username, 'DELETE'); }
+          agents();
+        } catch (e) { toast(e.code === 'PERMISSION' ? 'Firebase رفض العملية — تأكّدي إن قواعد الوكلاء موجودة.' : e.message, 6000); }
+      };
+    });
+  } catch (e) { v.innerHTML = '<p class="msg err">' + esc(e.code === 'PERMISSION' ? 'Firebase رفض قراءة الوكلاء — تأكّدي إن قواعد الوكلاء موجودة بـ Firestore Rules.' : e.message) + '</p>'; }
+}
+
 /* ================= settings (admin) ================= */
 var RULES = "    // ---- لوحة التحكم ----\n    function panelAdmin() { return request.auth != null && request.auth.token.email == '" + CFG.admin + "'; }\n" +
   "    function panelStaff() { return panelAdmin() || (request.auth != null && exists(/databases/$(database)/documents/staff/$(request.auth.uid)) && get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.active == true); }\n" +
@@ -827,8 +927,8 @@ function show(view) {
   [].forEach.call(document.querySelectorAll('#top [data-view]'), function (b) { b.classList.toggle('on', b.dataset.view === view); });
   var ed = view === 'pages';
   $('side').style.display = ed ? '' : 'none'; $('stage').style.display = ed ? '' : 'none'; if (!ed) closeEdit();
-  ['data', 'history', 'staff', 'settings'].forEach(function (k) { $('v-' + k).classList.toggle('on', k === view); });
-  if (view === 'data') dataView(); if (view === 'history') history(); if (view === 'staff') staff(); if (view === 'settings') settings();
+  ['data', 'history', 'staff', 'agents', 'settings'].forEach(function (k) { $('v-' + k).classList.toggle('on', k === view); });
+  if (view === 'data') dataView(); if (view === 'history') history(); if (view === 'staff') staff(); if (view === 'agents') agents(); if (view === 'settings') settings();
 }
 [].forEach.call(document.querySelectorAll('#top [data-view]'), function (b) { b.onclick = function () { show(b.dataset.view); }; });
 [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.onclick = function () {
